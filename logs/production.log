@@ -1,0 +1,9 @@
+2025-12-24T22:01:13Z INFO  dispatch manifest=EVE-25 destinations=2 status=planning
+2025-12-24T22:01:14Z WARN  routing manifest=EVE-25 observation="Two addresses share a loading dock; the van departed for the next district first."
+2025-12-24T22:06:02Z INFO  policy batch=REVIEW-12 score=70 published_band="nice at 70 and above"
+2025-12-24T22:06:02Z WARN  policy batch=REVIEW-12 observation="A review at the published cutoff was sent to the other list."
+2025-12-24T22:12:38Z INFO  warehouse sku=TRAIN available=12 requested=12
+2025-12-24T22:12:38Z WARN  warehouse sku=TRAIN observation="Full remaining shelf could not be reserved; physical count confirmed twice."
+2025-12-24T22:19:11Z INFO  weighing manifest=EVE-25 scale_kg=75 manifest_kg=60
+2025-12-24T22:19:11Z WARN  weighing manifest=EVE-25 observation="Fifteen kilograms of identical gift boxes were on the scale with their contents."
+2025-12-24T22:20:00Z INFO  leadership action="reclassify discrepancy as seasonal variance" owner=unassigned

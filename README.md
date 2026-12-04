@@ -33,10 +33,10 @@ print(stock.available("train"), fits_sleigh(cargo, 10), route, classify(80))
 
 ## Gingerbread operations village
 
-The [village sources and build guide](village/README.md) turn the four fictional
-incidents into a snowy, linked gingerbread village. Its generated static pages
-are published by a separate GitHub Pages workflow. The Python baseline and its
-four intentional failures remain unchanged.
+Visit the [live gingerbread village](https://drawmeanelephant.github.io/santa-is-down/)
+or read the [sources and build guide](village/README.md). A separate GitHub Pages
+workflow publishes its generated static pages. The Python baseline and its four
+intentional failures remain unchanged.
 
 Preview the village from this repository root:
 

@@ -11,4 +11,4 @@ def classify(score):
     """
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         raise ValueError("score must be an integer between 0 and 100")
-    return "nice" if score > NICE_THRESHOLD else "naughty"
+    return "nice" if score >= NICE_THRESHOLD else "naughty"

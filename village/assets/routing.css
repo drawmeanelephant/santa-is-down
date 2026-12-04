@@ -1,0 +1,244 @@
+html:has(.incident-routing) {
+  color-scheme: dark;
+  background: #0e222b;
+}
+
+body:has(.incident-routing) {
+  --paper: #102b32;
+  --ink: #fff3da;
+  --muted: #c4d5ce;
+  --pine: #ead29a;
+  --rule: #4a6467;
+  width: min(1180px, 100%);
+  grid-template-columns: 36px minmax(0, 1fr) 48px minmax(0, 1fr) 36px;
+  margin: 0 auto;
+  padding: 48px 0 34px;
+  background: radial-gradient(ellipse at 70% 8%, #24444480, transparent 48%);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+body:has(.incident-routing) > * { grid-column: 2 / 5; }
+
+body:has(.incident-routing) > .eyebrow {
+  grid-row: 1;
+  margin-bottom: 34px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  color: #ead29a;
+  letter-spacing: .18em;
+}
+
+body:has(.incident-routing) .incident-title {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  margin: 30px 0 20px;
+  font-size: clamp(3rem, 5.7vw, 4.7rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+body:has(.incident-routing) .incident-role {
+  grid-column: 2;
+  grid-row: 3;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+body:has(.incident-routing) .dispatch-bearing {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: start;
+  margin: 0 0 20px;
+  padding: 14px 0 14px 20px;
+  border-left: 2px solid #e8c77d;
+  color: #f0d396;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+}
+
+body:has(.incident-routing) .dispatch-bearing strong { font-weight: 400; }
+
+body:has(.incident-routing) .incident-art {
+  grid-column: 4;
+  grid-row: 2 / 5;
+  align-self: center;
+  margin: 0;
+}
+
+body:has(.incident-routing) .incident-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+body:has(.incident-routing) .chart-caption {
+  grid-column: 4;
+  grid-row: 5;
+  margin: 12px 0 28px;
+  color: #c4d5ce;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+body:has(.incident-routing) > .static-note {
+  grid-row: 6;
+  margin: 0;
+  padding: 17px 0;
+  border-color: var(--rule);
+  color: #d3dfd5;
+  font-size: .8rem;
+}
+
+body:has(.incident-routing) .incident-heading {
+  color: #f2dca8;
+  font-size: 1.8rem;
+  letter-spacing: -.02em;
+}
+
+body:has(.incident-routing) .route-heading { grid-row: 7; margin: 40px 0 22px; }
+
+body:has(.incident-routing) .expected,
+body:has(.incident-routing) .observed {
+  grid-row: 8;
+  margin: 0 0 20px;
+  font-size: .95rem;
+}
+
+body:has(.incident-routing) .expected,
+body:has(.incident-routing) > ol:first-of-type { grid-column: 2; }
+
+body:has(.incident-routing) .observed,
+body:has(.incident-routing) > ol:nth-of-type(2) { grid-column: 4; }
+
+body:has(.incident-routing) .expected > strong,
+body:has(.incident-routing) .observed > strong {
+  display: block;
+  margin-bottom: 9px;
+  color: #f2dca8;
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-routing) > ol {
+  grid-row: 9;
+  margin: 0 0 24px 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+}
+
+body:has(.incident-routing) > ol li {
+  position: relative;
+  min-height: 66px;
+  padding: 0 0 20px 34px;
+  border-left: 1px solid #9dbbb0;
+  color: #d2e0d7;
+  font-size: .88rem;
+  counter-increment: stop;
+}
+
+body:has(.incident-routing) > ol li:last-child { padding-bottom: 0; border-left-color: transparent; }
+
+body:has(.incident-routing) > ol li::before {
+  content: counter(stop);
+  position: absolute;
+  top: 1px;
+  left: -13px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #b2c9bb;
+  border-radius: 50%;
+  background: #102b32;
+  color: #fff3da;
+  font-size: .72rem;
+}
+
+body:has(.incident-routing) > ol strong { color: #fff3da; }
+body:has(.incident-routing) > ol:nth-of-type(2) li { border-left-style: dashed; }
+body:has(.incident-routing) > ol:nth-of-type(2) li::before { border-radius: 2px; border-color: #e8c77d; }
+
+body:has(.incident-routing) .distance-note {
+  grid-row: 10;
+  margin: 0;
+  padding: 15px 20px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: #c4d5ce;
+  font-size: .8rem;
+}
+
+body:has(.incident-routing) .log-heading { grid-row: 11; margin: 36px 0 16px; }
+
+body:has(.incident-routing) .log-clue {
+  grid-row: 12;
+  margin: 0 0 8px;
+  padding: 22px 24px;
+  border: 1px solid #577071;
+  border-left: 3px solid #e8c77d;
+  border-radius: 0;
+  background: #0a1c24;
+  color: #f2e7ce;
+  font-size: .85rem;
+}
+
+body:has(.incident-routing) code {
+  background: #213f44;
+  color: #fff0c9;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+body:has(.incident-routing) .log-clue code { padding: 0; background: transparent; font-size: 1em; }
+body:has(.incident-routing) .issue-heading { grid-column: 2; grid-row: 13; }
+body:has(.incident-routing) .source-heading { grid-column: 4; grid-row: 13; }
+body:has(.incident-routing) .issue { grid-column: 2; grid-row: 14; font-size: .95rem; }
+body:has(.incident-routing) .source-note { grid-column: 4; grid-row: 14; color: var(--muted); line-height: 2.2; }
+body:has(.incident-routing) .return-link { grid-row: 15; border-color: var(--rule); }
+
+body:has(.incident-routing) a { color: #f3d48f; }
+body:has(.incident-routing) .return-link a { min-height: 48px; border-color: #a38e60; border-radius: 2px; }
+body:has(.incident-routing) a:hover { background: #28474a; color: #fff4d8; }
+body:has(.incident-routing) a:focus-visible { outline: 3px solid #ffdc83; outline-offset: 5px; background: #28474a; color: #fff4d8; }
+
+@media (max-width: 760px) {
+  body:has(.incident-routing) { grid-template-columns: 22px minmax(0, 1fr) 22px; padding-top: 26px; }
+  body:has(.incident-routing) > :nth-child(n) { grid-column: 2; grid-row: auto; }
+  body:has(.incident-routing) > ol:nth-of-type(n) { grid-column: 2; grid-row: auto; }
+  body:has(.incident-routing) > .eyebrow { margin-bottom: 26px; font-size: .61rem; letter-spacing: .14em; }
+  body:has(.incident-routing) .incident-title { margin: 0 0 20px; font-size: clamp(2.9rem, 12vw, 4.3rem); }
+  body:has(.incident-routing) .incident-role { margin-bottom: 22px; }
+  body:has(.incident-routing) .dispatch-bearing { margin-bottom: 20px; font-size: 1.15rem; }
+  body:has(.incident-routing) .incident-art { margin-top: 4px; }
+  body:has(.incident-routing) .chart-caption { margin: 12px 0 26px; font-size: .65rem; letter-spacing: .04em; }
+  body:has(.incident-routing) .route-heading { margin-top: 32px; }
+  body:has(.incident-routing) > ol { margin-bottom: 30px; }
+  body:has(.incident-routing) .distance-note { padding: 16px 0; }
+  body:has(.incident-routing) .log-clue { padding: 18px 16px; font-size: .78rem; }
+  body:has(.incident-routing) .incident-heading { margin-top: 28px; font-size: 1.6rem; }
+  body:has(.incident-routing) .return-link { margin-top: 22px; }
+}
+
+@media (forced-colors: active) {
+  body:has(.incident-routing) > ol li::before { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  body:has(.incident-routing) a:focus-visible { outline-color: Highlight; }
+}
+
+@media print {
+  html:has(.incident-routing) { color-scheme: light; background: white; }
+  body:has(.incident-routing) { display: block; width: auto; max-width: 180mm; padding: 0; background: white; color: black; }
+  body:has(.incident-routing) .incident-art { max-width: 85mm; margin: auto; }
+  body:has(.incident-routing) :is(p, h1, h2, a, strong, code, ol li) { color: black; }
+  body:has(.incident-routing) .log-clue { background: white; color: black; }
+  body:has(.incident-routing) > ol { list-style: decimal; margin-left: 24px; }
+  body:has(.incident-routing) > ol li { min-height: 0; padding: 0 0 6px; border: 0; }
+  body:has(.incident-routing) > ol li::before { display: none; }
+}

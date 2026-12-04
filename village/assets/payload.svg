@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 700" role="img" aria-labelledby="payload-title payload-desc">
+  <title id="payload-title">The grounded sleigh at the weighing house</title>
+  <desc id="payload-desc">A copper-coloured sleigh carrying three wrapped parcels rests on a platform scale. A gingerbread weighing house, blue fir trees, and deep snow surround it. This is a static illustration, not a live weight reading.</desc>
+  <defs>
+    <linearGradient id="payload-sky" x2="0" y2="1">
+      <stop stop-color="#23434f"/>
+      <stop offset="1" stop-color="#63838a"/>
+    </linearGradient>
+    <linearGradient id="payload-snow" x2="0.8" y2="1">
+      <stop stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#b8d2d7"/>
+    </linearGradient>
+    <pattern id="payload-grain" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#6c412e" opacity=".22"/>
+      <circle cx="13" cy="12" r="1" fill="#ffe1a8" opacity=".25"/>
+    </pattern>
+  </defs>
+  <path fill="url(#payload-sky)" d="M0 0h880v700H0z"/>
+  <g fill="#e1eef0">
+    <circle cx="78" cy="70" r="2"/><circle cx="198" cy="43" r="2"/>
+    <circle cx="363" cy="82" r="2"/><circle cx="495" cy="47" r="2"/>
+    <circle cx="682" cy="82" r="2"/><circle cx="804" cy="40" r="2"/>
+    <circle cx="59" cy="208" r="2"/><circle cx="778" cy="183" r="2"/>
+    <circle cx="540" cy="144" r="2"/><circle cx="725" cy="283" r="2"/>
+    <circle cx="431" cy="181" r="2"/><circle cx="829" cy="326" r="2"/>
+  </g>
+  <circle cx="733" cy="105" r="32" fill="#eee7c9"/>
+  <path d="M758 82a32 32 0 0 1-42 45 32 32 0 0 0 42-45" fill="#d2dccf"/>
+  <g fill="#345862">
+    <path d="m67 207-66 141h32l-42 78h151l-43-78h32z"/>
+    <path d="m782 226-69 145h34l-47 83h169l-48-83h34z"/>
+    <path d="m638 273-47 104h24l-32 58h119l-34-58h24z"/>
+  </g>
+  <g fill="#c6dce0">
+    <path d="m67 207-33 70 35-13 31 13z"/>
+    <path d="m782 226-32 67 34-12 30 12z"/>
+    <path d="m638 273-24 53 24-8 23 8z"/>
+  </g>
+  <path d="M0 462q154-48 293-4t282-8q144-41 305 1v249H0z" fill="#a8c4cc"/>
+  <path d="M0 501q132-46 302 4t346-6q122-30 232 6v195H0z" fill="url(#payload-snow)"/>
+  <ellipse cx="451" cy="604" rx="323" ry="38" fill="#8fadb7" opacity=".42"/>
+  <path d="M128 288h234v228H128z" fill="#ae744c" stroke="#573d31" stroke-width="7"/>
+  <path d="M128 288h234v228H128z" fill="url(#payload-grain)"/>
+  <path d="m105 296 139-153 141 153z" fill="#704b38" stroke="#573d31" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m103 289 140-151 144 150-19 19-33-29-24-9-24-36-45-51-47 55-17 33-38 23-22 20z" fill="#f7f5e8"/>
+  <path d="M311 157h28v71h-28z" fill="#875637" stroke="#573d31" stroke-width="5"/>
+  <path d="M303 151h44v15h-44z" fill="#f7f5e8"/>
+  <path d="M159 320h170v36H159z" fill="#f6e8c8" stroke="#573d31" stroke-width="3"/>
+  <text x="244" y="344" text-anchor="middle" fill="#344b4d" font-size="17" font-family="Georgia, serif" letter-spacing="2">WEIGH HOUSE</text>
+  <path d="M161 390h64v82h-64z" fill="#f1ca77" stroke="#f4ead1" stroke-width="8"/>
+  <path d="M193 390v82m-32-41h64" stroke="#875637" stroke-width="6"/>
+  <path d="M263 383q30-25 60 0v132h-60z" fill="#425d60" stroke="#f4ead1" stroke-width="7"/>
+  <circle cx="308" cy="454" r="4" fill="#e7c385"/>
+  <path d="M110 515q137-23 268 2" fill="none" stroke="#f7f5e8" stroke-width="19" stroke-linecap="round"/>
+  <path d="M373 523h350v45H373z" fill="#3d5961" stroke="#253f49" stroke-width="6"/>
+  <path d="m353 522 25-26h346l22 26z" fill="#b9c9c4" stroke="#253f49" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M391 533h311" stroke="#d7e2db" stroke-width="4"/>
+  <path d="M409 568v23m272-23v23" stroke="#253f49" stroke-width="15"/>
+  <path d="M396 591h298" stroke="#253f49" stroke-width="8" stroke-linecap="round"/>
+  <path d="M735 374v133" stroke="#253f49" stroke-width="10"/>
+  <rect x="705" y="344" width="62" height="54" rx="5" fill="#d5ddcf" stroke="#253f49" stroke-width="6"/>
+  <text x="736" y="379" text-anchor="middle" fill="#253f49" font-size="24" font-family="Georgia, serif">kg</text>
+  <path d="M400 469h251q48 0 48-57" fill="none" stroke="#5b3e31" stroke-width="12" stroke-linecap="round"/>
+  <path d="M427 482h225q58 0 58-64" fill="none" stroke="#c38858" stroke-width="7" stroke-linecap="round"/>
+  <path d="m448 435-10 34m174-34 10 34" stroke="#5b3e31" stroke-width="9"/>
+  <path d="M401 383q35 24 55 27h158q30-2 57-40l-10 67H444q-34-4-43-54z" fill="#9d5337" stroke="#583e32" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M418 400q22 18 42 19h174" fill="none" stroke="#e0b980" stroke-width="5"/>
+  <path d="M453 340h67v65h-67z" fill="#d9b178" stroke="#583e32" stroke-width="4"/>
+  <path d="M481 340h11v65h-11z" fill="#f8ead1"/>
+  <path d="M526 316h74v89h-74z" fill="#698e90" stroke="#344e52" stroke-width="4"/>
+  <path d="M556 316h13v89h-13z" fill="#f8ead1"/>
+  <path d="M605 346h58v59h-58z" fill="#c7865c" stroke="#583e32" stroke-width="4"/>
+  <path d="M628 346h10v59h-10z" fill="#f8ead1"/>
+  <g fill="none" stroke="#f8ead1" stroke-width="5" stroke-linejoin="round">
+    <path d="M487 339q-29-29-28-7t28 7q28-29 28-7t-28 7"/>
+    <path d="M562 315q-31-31-29-8t29 8q28-31 28-8t-28 8"/>
+    <path d="M633 345q-23-23-23-6t23 6q23-23 23-6t-23 6"/>
+  </g>
+  <path d="M170 610q60-12 100 0m403 27q70-12 132 0M49 561q28-9 58-2" fill="none" stroke="#92b3be" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 658h804" stroke="#6b909a" stroke-width="2"/>
+  <g stroke="#6b909a" stroke-width="2">
+    <path d="M48 658v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13m28-13v8m28-8v8m28-8v8m28-8v13"/>
+  </g>
+</svg>

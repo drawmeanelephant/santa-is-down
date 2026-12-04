@@ -35,7 +35,7 @@ trap 'exit 143' TERM
 
 stage="$(mktemp -d .site-stage.XXXXXX)"
 mkdir "$stage/assets"
-cp assets/style.css assets/village.svg "$stage/assets/"
+cp assets/*.css assets/*.svg "$stage/assets/"
 
 tab="$(printf '\t')"
 count=0
@@ -48,10 +48,12 @@ while IFS="$tab" read -r route title || [ -n "$route" ]; do
     case "$title" in
         '' | *"$tab"*) echo "village: each route needs one tab-separated title" >&2; exit 1 ;;
     esac
-    if "$DOGBED" render "src/$route.knap" -d "data/$route.json" \
-        --title "$title" --css assets/style.css --lang en \
-        --head '<meta name="viewport" content="width=device-width, initial-scale=1">' \
-        > "$stage/$route.html"
+    set -- --title "$title" --css assets/style.css --lang en \
+        --head '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    if [ "$route" != index ]; then
+        set -- "$@" --css "assets/$route.css"
+    fi
+    if "$DOGBED" render "src/$route.knap" -d "data/$route.json" "$@" > "$stage/$route.html"
     then
         count=$((count + 1))
     else

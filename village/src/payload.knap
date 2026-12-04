@@ -1,25 +1,51 @@
 p(eyebrow). {{ eyebrow }}
 
-h1(incident-title). {{ title }}
+p(ticket-number). {{ ticket_number }}
+
+h1(incident-title incident-payload). {{ title }}
 
 p(incident-role). {{ role }}
 
+p(incident-art). !assets/payload.svg(A gift-laden sleigh rests on a snowbound platform scale beside a gingerbread weighing house.)!
+
+p(ticket-caption). {{ ticket_caption }}
+
 p(static-note). {{ static_note }}
 
-h2(incident-heading). {{ log_heading }}
+h2(incident-heading ticket-heading). {{ behavior_heading }}
 
-bq(log-clue). @{{ log_context }}@
-@{{ log_clue }}@
+p(ticket-intro). {{ ticket_intro }}
 
-h2(incident-heading). {{ behavior_heading }}
+table(weight-items).
+|_. Cargo component |_. kg each |_. Count |_. kg total |
+| {{ toy_label }} | {{ toy_each }} | {{ parcel_count }} | {{ toy_total }} |
+| {{ packaging_label }} | {{ packaging_each }} | {{ parcel_count }} | {{ packaging_total }} |
+|_. {{ total_label }} | {{ parcel_total }} | {{ parcel_count }} | {{ expected_total }} |
 
 p(expected). *Expected:* {{ expected }}
 
 p(observed). *Observed:* {{ observed }}
 
+p(weight-equation). {{ weight_equation }}
+
+p(missing-weight). {{ missing_weight }}
+
 h2(incident-heading). {{ issue_heading }}
 
 p(issue). @{{ issue_code }}@ {{ issue }}
+
+p(method-label). {{ method_label }}
+
+{{ accounting_steps | numbered }}
+
+h2(incident-heading log-heading). {{ log_heading }}
+
+p(log-distinction). {{ log_distinction }}
+
+bq(log-clue). @{{ log_context }}@
+@{{ log_clue }}@
+
+p(log-accounting). {{ log_accounting }}
 
 h2(incident-heading). {{ source_heading }}
 

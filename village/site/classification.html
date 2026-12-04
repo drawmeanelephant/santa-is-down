@@ -4,24 +4,52 @@
 <meta charset="utf-8">
 <title>Naughty/Nice Cottage | Santa Is Down</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/classification.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <p class="eyebrow">Gingerbread Operations Village</p>
-<h1 class="incident-title">Naughty/Nice Cottage</h1>
+<h1 class="incident-title incident-classification">Naughty/Nice Cottage</h1>
 <p class="incident-role">Village role: Classify review scores before the delivery manifest reaches the toy shelves. The cottage keeps the two lists by the cocoa pot.</p>
+<p class="incident-art"><img src="assets/classification.svg" alt="A snow-roofed gingerbread cottage above an open policy ledger, with score 70 written on the parchment and a cranberry ribbon marking the page" title="A snow-roofed gingerbread cottage above an open policy ledger, with score 70 written on the parchment and a cranberry ribbon marking the page" /></p>
 <p class="static-note">Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.</p>
-<h2 class="incident-heading">Fictional production-log clue</h2>
+<p class="ledger-folio">Cottage policy ledger · The cutoff entry</p>
+<p class="threshold-ruling"><code>70</code> belongs on the nice list.</p>
+<h2 class="incident-heading ledger-entry-heading">Expected vs observed</h2>
+<p class="expected"><strong>Expected:</strong> An integer score from 70 through 100 is nice. A score of 70 belongs on the nice list.</p>
+<p class="observed"><strong>Observed:</strong> The baseline classifies 70 as naughty. Scores 69 and 71 behave as documented, so the failing boundary is easy to miss.</p>
+<h2 class="incident-heading ledger-boundary-heading">Three entries around the cutoff</h2>
+<table class="ledger-comparison">
+<tr>
+<th>Score </th>
+<th>Policy list </th>
+<th>Baseline list </th>
+</tr>
+<tr>
+<td> 69 </td>
+<td> naughty </td>
+<td> naughty </td>
+</tr>
+<tr>
+<td> <strong>70</strong> </td>
+<td> <strong>nice</strong> </td>
+<td> <strong>naughty</strong> </td>
+</tr>
+<tr>
+<td> 71 </td>
+<td> nice </td>
+<td> nice </td>
+</tr>
+</table>
+<p class="ledger-annotation">Margin note: Only the middle entry differs. The published rule includes 70; the baseline comparison does not. This excerpt is static, not a new policy.</p>
+<h2 class="incident-heading ledger-log-heading">Fictional production-log clue</h2>
 <blockquote class="log-clue">
 <p><code>2025-12-24T22:06:02Z INFO  policy batch=REVIEW-12 score=70 published_band=&quot;nice at 70 and above&quot;</code><br />
 <code>2025-12-24T22:06:02Z WARN  policy batch=REVIEW-12 observation=&quot;A review at the published cutoff was sent to the other list.&quot;</code></p>
 </blockquote>
-<h2 class="incident-heading">Expected vs observed</h2>
-<p class="expected"><strong>Expected:</strong> An integer score from 70 through 100 is nice. A score of 70 belongs on the nice list.</p>
-<p class="observed"><strong>Observed:</strong> The baseline classifies 70 as naughty. Scores 69 and 71 behave as documented, so the failing boundary is easy to miss.</p>
-<h2 class="incident-heading">Underlying issue</h2>
+<h2 class="incident-heading ledger-issue-heading">Underlying issue</h2>
 <p class="issue"><code>score &gt; NICE_THRESHOLD</code> The &gt; operator means strictly greater than. With NICE_THRESHOLD set to 70, the comparison excludes 70. The documented boundary needs &gt;=, meaning greater than or equal to.</p>
-<h2 class="incident-heading">Source trail</h2>
+<h2 class="incident-heading ledger-source-heading">Source trail</h2>
 <p class="source-note"><code>north_pole/classification.py</code> · <code>tests/test_classification.py</code> · <code>ClassificationTests.test_threshold_is_nice</code> · <code>logs/production.log</code></p>
 <p class="return-link"><a href="index.html#village">Return to the village</a></p>
 </body>

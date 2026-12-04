@@ -43,9 +43,16 @@ repository. The original dogbed example remains an unchanged snapshot.
 
 `routes.txt` maps each route to `src/<route>.knap` and `data/<route>.json`.
 Dogbed renders Knap through Textile into HTML. Local styles and artwork live in
-`assets/`. The complete generated `site/` contains exactly five HTML pages and
-two assets. Rebuild and include those generated files whenever their sources
-change. Do not edit the generated output by hand.
+`assets/`. The complete generated `site/` contains exactly 15 files: five HTML
+pages, the unchanged base CSS and village SVG, and one CSS/SVG pair for each
+incident. Each incident loads its own stylesheet after the shared base CSS.
+Rebuild and include generated files whenever their sources change. Do not edit
+the generated output by hand.
+
+The cottage is a policy ledger, the warehouse a stockbook, the weighbridge a scale
+ticket, and dispatch a star chart. Each has a separate Knap composition and local
+illustration. The home HTML, base stylesheet, and village illustration remain
+byte-identical to the original published village.
 
 The build stages all pages and assets and verifies the whole result before
 replacing `site/`. A render or verification failure preserves every previous
@@ -56,7 +63,9 @@ The standard-library verifier checks local paths and fragments, named map and
 text links, returns, metadata, image alt text, incident sections, and the absence
 of scripts or external resources. `--exercise-build` also checks deterministic
 output, late-route partial output, real invalid JSON, and failed-first-build
-preservation in temporary copies.
+preservation in temporary copies after mutating all ten source assets. It checks
+each route's own stylesheet and illustration, resolves IDs within every SVG,
+and enforces the three immutable home-file hashes.
 
 ## Publish through this repository
 
@@ -71,6 +80,16 @@ depend on those tests.
 
 ## Review and provenance
 
+Four additional page agents worked in parallel on the cottage ledger, warehouse
+stockbook, weighbridge ticket, and dispatch star chart. Each owned only its Knap,
+JSON, CSS, and SVG files. Integration owns the shared build and generated output.
+The 15-file redesign passed factual, asset, dual-width readability, and visual
+review. Native pointer and Tab/Enter checks covered all eight home links and
+return paths. A replacement reviewer inspected all four native 399px captures,
+four desktop 1440px iframe captures, the contact sheet, and routing focus, with
+no blocking findings. The earlier native-input results were retained as verified
+handoff evidence, not claimed as a new rerun.
+
 Three Workstream agents built SVG/CSS artwork, Knap/JSON content, and the
 reproducible build in parallel. A coordinator integrated their separate scopes.
 A separate browser reviewer exercised every building and text link, all returns,
@@ -83,5 +102,6 @@ screenshot crops only blank space; the 399px screenshot is unmodified. All
 referenced assets loaded locally. One browser-default `/favicon.ico` request
 returned 404 because the page declares no favicon.
 
-Screenshots and detailed browser notes accompany the delivery archive, not the
-Git commit or deployed page assets. No Guildmas submission has been made.
+Screenshots and detailed browser notes are delivered separately after visual
+review, never in the Git commit or deployed page assets. No Guildmas submission
+has been made.

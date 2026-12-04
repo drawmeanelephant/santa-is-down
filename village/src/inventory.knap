@@ -1,27 +1,42 @@
 p(eyebrow). {{ eyebrow }}
 
-h1(incident-title). {{ title }}
+h1(incident-title incident-inventory). {{ title }}
 
 p(incident-role). {{ role }}
 
+p(stock-imprint). {{ stock_imprint }}
+
+p(incident-art). !assets/inventory.svg({{ image_alt }})!
+
 p(static-note). {{ static_note }}
 
-h2(incident-heading). {{ log_heading }}
+h2(stock-heading). {{ ledger_heading }}
 
-bq(log-clue). @{{ log_context }}@
-@{{ log_clue }}@
+p(ledger-caption). {{ ledger_caption }}
 
-h2(incident-heading). {{ behavior_heading }}
+table(reservation-ledger).
+|_. Entry |_. Request |_. Returned |_. Shelf after |
+{% for entry in ledger_entries %}| {{ entry.label }} | {{ entry.request }} | @{{ entry.result }}@ | {{ entry.remaining }} |
+{% endfor %}
 
 p(expected). *Expected:* {{ expected }}
 
 p(observed). *Observed:* {{ observed }}
 
-h2(incident-heading). {{ issue_heading }}
+h2(incident-heading warehouse-log-heading). {{ log_heading }}
+
+bq(log-clue). @{{ log_context }}@
+@{{ log_clue }}@
+
+p(fixture-note). {{ fixture_note }}
+
+h2(incident-heading warehouse-issue-heading). {{ issue_heading }}
 
 p(issue). @{{ issue_code }}@ {{ issue }}
 
-h2(incident-heading). {{ source_heading }}
+p(stock-rule). {{ stock_rule }}
+
+h2(incident-heading warehouse-source-heading). {{ source_heading }}
 
 p(source-note). @{{ source_module }}@ · @{{ source_test }}@ · @{{ source_case }}@ · @logs/production.log@
 

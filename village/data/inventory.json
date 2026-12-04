@@ -16,5 +16,15 @@
   "source_module": "north_pole/inventory.py",
   "source_test": "tests/test_inventory.py",
   "source_case": "InventoryTests.test_reserve_all_available_units",
-  "return_label": "Return to the village"
+  "return_label": "Return to the village",
+  "stock_imprint": "Reservation stockbook / TRAIN / exact-stock boundary",
+  "image_alt": "Open gingerbread toy warehouse with two toy trains on a shelf, an empty shipping crate, and a closed stockbook in the snow",
+  "ledger_heading": "A reservation, entered twice",
+  "ledger_caption": "Controlled test fixture: opening stock of 2 trains, with a request for all 2. Compare the contract with the unfixed baseline.",
+  "ledger_entries": [
+    { "label": "Expected contract", "request": "2", "result": "True", "remaining": "0" },
+    { "label": "Observed baseline", "request": "2", "result": "False", "remaining": "2" }
+  ],
+  "fixture_note": "Separate log fixture: 12 available and 12 requested. The stockbook table records the 2-of-2 test fixture, not that fictional log count.",
+  "stock_rule": "An empty shelf can mean a successful reservation."
 }

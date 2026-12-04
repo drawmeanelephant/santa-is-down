@@ -1,27 +1,43 @@
 p(eyebrow). {{ eyebrow }}
 
-h1(incident-title). {{ title }}
+h1(incident-title incident-classification). {{ title }}
 
 p(incident-role). {{ role }}
 
+p(incident-art). !assets/classification.svg({{ art_alt }})!
+
 p(static-note). {{ static_note }}
 
-h2(incident-heading). {{ log_heading }}
+p(ledger-folio). {{ folio }}
 
-bq(log-clue). @{{ log_context }}@
-@{{ log_clue }}@
+p(threshold-ruling). @{{ cutoff_score }}@ {{ ruling }}
 
-h2(incident-heading). {{ behavior_heading }}
+h2(incident-heading ledger-entry-heading). {{ behavior_heading }}
 
 p(expected). *Expected:* {{ expected }}
 
 p(observed). *Observed:* {{ observed }}
 
-h2(incident-heading). {{ issue_heading }}
+h2(incident-heading ledger-boundary-heading). {{ boundary_heading }}
+
+table(ledger-comparison).
+|_. {{ score_label }} |_. {{ policy_label }} |_. {{ baseline_label }} |
+| {{ lower_score }} | {{ lower_policy }} | {{ lower_baseline }} |
+| *{{ cutoff_score }}* | *{{ cutoff_policy }}* | *{{ cutoff_baseline }}* |
+| {{ upper_score }} | {{ upper_policy }} | {{ upper_baseline }} |
+
+p(ledger-annotation). {{ annotation }}
+
+h2(incident-heading ledger-log-heading). {{ log_heading }}
+
+bq(log-clue). @{{ log_context }}@
+@{{ log_clue }}@
+
+h2(incident-heading ledger-issue-heading). {{ issue_heading }}
 
 p(issue). @{{ issue_code }}@ {{ issue }}
 
-h2(incident-heading). {{ source_heading }}
+h2(incident-heading ledger-source-heading). {{ source_heading }}
 
 p(source-note). @{{ source_module }}@ · @{{ source_test }}@ · @{{ source_case }}@ · @logs/production.log@
 

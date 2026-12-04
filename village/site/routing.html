@@ -4,24 +4,39 @@
 <meta charset="utf-8">
 <title>Reindeer Dispatch | Santa Is Down</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/routing.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <p class="eyebrow">Gingerbread Operations Village</p>
-<h1 class="incident-title">Reindeer Dispatch</h1>
+<h1 class="incident-title incident-routing">Reindeer Dispatch</h1>
 <p class="incident-role">Village role: Choose the nearest unvisited stop for a deterministic route. The dispatch stable handles directions; the reindeer handle the bells.</p>
+<p class="dispatch-bearing"><strong>Zero distance. Still a destination.</strong></p>
+<p class="incident-art"><img src="assets/routing.svg" alt="A snowy dispatch stable beneath a reindeer constellation; Depot and A share one chart position, while B is three abstract distance units away." title="A snowy dispatch stable beneath a reindeer constellation; Depot and A share one chart position, while B is three abstract distance units away." /></p>
+<p class="chart-caption">Illustrated bearings · Static fixture · Not to scale</p>
 <p class="static-note">Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.</p>
-<h2 class="incident-heading">Fictional production-log clue</h2>
+<h2 class="incident-heading route-heading">Expected vs observed</h2>
+<p class="expected"><strong>Expected:</strong> Zero is a valid distance. With A at the Depot and B three distance units away, nearest-neighbor routing visits Depot, A, B.</p>
+<ol>
+<li><strong>Depot</strong> — Start at the loading dock.</li>
+<li><strong>A</strong> — Same dock; the first leg is 0 units.</li>
+<li><strong>B</strong> — Then travel 3 distance units.</li>
+</ol>
+<p class="observed"><strong>Observed:</strong> The baseline fixture returns Depot, B, A. It skips the zero-distance candidate initially, then visits A from B. The route includes the start but no return trip.</p>
+<ol>
+<li><strong>Depot</strong> — Start at the loading dock.</li>
+<li><strong>B</strong> — Leave for the 3-unit stop first.</li>
+<li><strong>A</strong> — Travel 3 units back to the shared dock.</li>
+</ol>
+<p class="distance-note">Read the stops in order. The start is included; there is no return leg after the final stop. Distances are abstract units, not kilometres or miles. Nearest-neighbor routing chooses the next stop, not a globally optimal tour.</p>
+<h2 class="incident-heading log-heading">Fictional production-log clue</h2>
 <blockquote class="log-clue">
 <p><code>2025-12-24T22:01:13Z INFO  dispatch manifest=EVE-25 destinations=2 status=planning</code><br />
 <code>2025-12-24T22:01:14Z WARN  routing manifest=EVE-25 observation=&quot;Two addresses share a loading dock; the van departed for the next district first.&quot;</code></p>
 </blockquote>
-<h2 class="incident-heading">Expected vs observed</h2>
-<p class="expected"><strong>Expected:</strong> Zero is a valid distance. With A at the Depot and B three distance units away, nearest-neighbor routing visits Depot, A, B.</p>
-<p class="observed"><strong>Observed:</strong> The baseline fixture returns Depot, B, A. It skips the zero-distance candidate initially, then visits A from B. The route includes the start but no return trip.</p>
-<h2 class="incident-heading">Underlying issue</h2>
+<h2 class="incident-heading issue-heading">Underlying issue</h2>
 <p class="issue"><code>if distance</code> This filter tests truthiness, not whether a distance exists. Python treats numeric zero as false, so a valid colocated stop disappears before min chooses the nearest candidate. Zero must remain eligible.</p>
-<h2 class="incident-heading">Source trail</h2>
+<h2 class="incident-heading source-heading">Source trail</h2>
 <p class="source-note"><code>north_pole/routing.py</code> · <code>tests/test_routing.py</code> · <code>RoutingTests.test_colocated_stop_is_visited_first</code> · <code>logs/production.log</code></p>
 <p class="return-link"><a href="index.html#village">Return to the village</a></p>
 </body>

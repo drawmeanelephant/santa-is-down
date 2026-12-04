@@ -1,0 +1,349 @@
+body:has(.incident-classification) {
+  --ledger-ink: #293d32;
+  --ledger-pine: #244e40;
+  --ledger-red: #853b3b;
+  --ledger-rule: #cabb9d;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-areas:
+    "eyebrow art"
+    "title art"
+    "role art"
+    "notice notice"
+    "folio folio"
+    "ruling ruling"
+    "entry-heading entry-heading"
+    "expected observed"
+    "boundary-heading boundary-heading"
+    "comparison comparison"
+    "annotation annotation"
+    "log-heading log"
+    "issue-heading issue"
+    "source-heading sources"
+    "return return";
+  column-gap: 38px;
+  width: min(1080px, calc(100% - 48px));
+  margin: 34px auto;
+  padding: 46px 56px 30px 64px;
+  border: 1px solid #c9b894;
+  border-left: 12px solid var(--ledger-pine);
+  border-radius: 3px 12px 12px 3px;
+  background:
+    linear-gradient(90deg, #ddcdaa55, transparent 26px),
+    radial-gradient(ellipse at 85% 0, #fffdf5, transparent 60%),
+    #faf2df;
+  box-shadow: 0 16px 46px -26px #473f2d66, 4px 4px 0 #e4d7bd, 6px 6px 0 #c9b894;
+  color: var(--ledger-ink);
+  font: 1.04rem/1.75 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body:has(.incident-classification) > * { grid-column: auto; min-width: 0; }
+
+body:has(.incident-classification) .eyebrow {
+  grid-area: eyebrow;
+  align-self: end;
+  margin: 0 0 14px;
+  color: var(--ledger-pine);
+  font: 700 .62rem/1.7 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .19em;
+}
+
+body:has(.incident-classification) .incident-title {
+  grid-area: title;
+  margin-bottom: 18px;
+  color: var(--ledger-pine);
+  font-size: clamp(2.4rem, 4.5vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+body:has(.incident-classification) .incident-role {
+  grid-area: role;
+  margin-bottom: 12px;
+  color: #4a5447;
+  font: inherit;
+}
+
+body:has(.incident-classification) .incident-art {
+  grid-area: art;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 370px;
+  margin: 0;
+}
+
+body:has(.incident-classification) .incident-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 18 / 13;
+}
+
+body:has(.incident-classification) > .static-note {
+  grid-area: notice;
+  margin: 22px 0 0;
+  padding: 13px 0;
+  border-color: var(--ledger-rule);
+  color: #555b4b;
+  font: .76rem/1.65 ui-sans-serif, system-ui, sans-serif;
+}
+
+body:has(.incident-classification) .ledger-folio {
+  grid-area: folio;
+  margin: 32px 0 8px;
+  color: var(--ledger-red);
+  font: 700 .66rem/1.6 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-classification) .threshold-ruling {
+  grid-area: ruling;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 0 0 32px;
+  padding: 0 0 22px;
+  border-bottom: 3px double var(--ledger-pine);
+  color: var(--ledger-pine);
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+body:has(.incident-classification) .threshold-ruling code {
+  flex: 0 0 auto;
+  padding: 4px 25px 6px 0;
+  border-right: 1px solid var(--ledger-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ledger-red);
+  font: 4.4rem/1 Georgia, serif;
+}
+
+body:has(.incident-classification) .incident-heading {
+  margin: 0 0 13px;
+  color: var(--ledger-pine);
+  font-size: 1.34rem;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+body:has(.incident-classification) .ledger-entry-heading { grid-area: entry-heading; }
+body:has(.incident-classification) .expected { grid-area: expected; }
+body:has(.incident-classification) .observed { grid-area: observed; }
+
+body:has(.incident-classification) :is(.expected, .observed) {
+  margin: 0 0 28px;
+  padding: 17px 0 18px;
+  border-top: 1px solid var(--ledger-rule);
+  border-bottom: 1px solid var(--ledger-rule);
+}
+
+body:has(.incident-classification) :is(.expected, .observed) > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ledger-pine);
+  font: 700 .68rem/1.5 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-classification) .observed > strong { color: var(--ledger-red); }
+body:has(.incident-classification) .ledger-boundary-heading { grid-area: boundary-heading; }
+
+body:has(.incident-classification) .ledger-comparison {
+  grid-area: comparison;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+body:has(.incident-classification) .ledger-comparison :is(th, td) {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ledger-rule);
+  overflow-wrap: anywhere;
+}
+
+body:has(.incident-classification) .ledger-comparison th {
+  color: #505a49;
+  font: 700 .8125rem/1.6 ui-sans-serif, system-ui, sans-serif;
+  font-size: max(13px, .8125rem);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+body:has(.incident-classification) .ledger-comparison :is(th, td):first-child { width: 20%; }
+body:has(.incident-classification) .ledger-comparison td { font-size: 1.12rem; }
+
+body:has(.incident-classification) .ledger-comparison tr:has(strong) {
+  border-left: 3px solid var(--ledger-red);
+  background: #eedecc;
+}
+
+body:has(.incident-classification) .ledger-comparison strong {
+  color: #703536;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+body:has(.incident-classification) .ledger-annotation {
+  grid-area: annotation;
+  max-width: 67ch;
+  margin: 13px 0 34px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ledger-red);
+  color: #665043;
+  font-size: .94rem;
+  font-style: italic;
+}
+
+body:has(.incident-classification) .ledger-log-heading { grid-area: log-heading; }
+body:has(.incident-classification) .log-clue { grid-area: log; }
+body:has(.incident-classification) .ledger-issue-heading { grid-area: issue-heading; }
+body:has(.incident-classification) .issue { grid-area: issue; }
+body:has(.incident-classification) .ledger-source-heading { grid-area: source-heading; }
+body:has(.incident-classification) .source-note { grid-area: sources; }
+
+body:has(.incident-classification) :is(.ledger-log-heading, .ledger-issue-heading, .ledger-source-heading) {
+  padding-top: 18px;
+  border-top: 1px solid var(--ledger-rule);
+}
+
+body:has(.incident-classification) .log-clue {
+  margin: 0 0 25px;
+  padding: 17px 19px;
+  border: 1px solid var(--ledger-rule);
+  border-left: 3px solid var(--ledger-pine);
+  border-radius: 0;
+  background: #f0e9d7;
+  color: #354638;
+  font-size: .74rem;
+  line-height: 1.85;
+}
+
+body:has(.incident-classification) code {
+  background: #ece3cf;
+  color: #344435;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+body:has(.incident-classification) .log-clue code {
+  padding: 0;
+  background: transparent;
+  font-size: 1em;
+}
+
+body:has(.incident-classification) .issue {
+  margin-bottom: 28px;
+  padding-top: 15px;
+}
+
+body:has(.incident-classification) .issue > code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+}
+
+body:has(.incident-classification) .source-note {
+  padding-top: 17px;
+  color: #505a49;
+  font-size: .85rem;
+  line-height: 2;
+}
+
+body:has(.incident-classification) .return-link {
+  grid-area: return;
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-color: var(--ledger-rule);
+}
+
+body:has(.incident-classification) .return-link a {
+  min-height: 48px;
+  border: 1px solid var(--ledger-pine);
+  border-radius: 2px;
+  background: var(--ledger-pine);
+  color: #fff8e9;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+body:has(.incident-classification) .return-link a:hover { background: #183c30; }
+
+body:has(.incident-classification) a:focus-visible {
+  outline: 3px solid var(--ledger-red);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #fff8e9;
+}
+
+@media (max-width: 760px) {
+  body:has(.incident-classification) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow" "title" "role" "art" "notice" "folio" "ruling"
+      "entry-heading" "expected" "observed" "boundary-heading"
+      "comparison" "annotation" "log-heading" "log" "issue-heading"
+      "issue" "source-heading" "sources" "return";
+    width: calc(100% - 24px);
+    margin: 14px 12px 24px;
+    padding: 28px 20px 24px;
+    border-left-width: 6px;
+    border-radius: 2px 8px 8px 2px;
+    box-shadow: 2px 3px 0 #dfd1b4;
+  }
+  body:has(.incident-classification) .incident-title { font-size: clamp(2.35rem, 9.5vw, 3.5rem); }
+  body:has(.incident-classification) .incident-art { max-width: 340px; margin: 8px 0 5px; }
+  body:has(.incident-classification) .incident-role { font-size: 1rem; }
+  body:has(.incident-classification) > .static-note { margin-top: 14px; }
+  body:has(.incident-classification) .threshold-ruling { gap: 16px; font-size: 1.55rem; }
+  body:has(.incident-classification) .threshold-ruling code { padding-right: 16px; font-size: 3.4rem; }
+  body:has(.incident-classification) .expected { margin-bottom: 0; border-bottom: 0; }
+  body:has(.incident-classification) .ledger-comparison :is(th, td) { padding: 10px 7px; }
+  body:has(.incident-classification) .ledger-comparison th {
+    font-size: max(13px, .8125rem);
+    letter-spacing: .01em;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  body:has(.incident-classification) .ledger-comparison td { font-size: 1rem; }
+  body:has(.incident-classification) .ledger-comparison td:first-child { white-space: nowrap; }
+  body:has(.incident-classification) :is(.ledger-log-heading, .ledger-issue-heading, .ledger-source-heading) {
+    margin-bottom: 14px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  body:has(.incident-classification) .log-clue { padding: 14px; }
+  body:has(.incident-classification) .issue { padding-top: 0; }
+  body:has(.incident-classification) .source-note { padding-top: 0; }
+  body:has(.incident-classification) .return-link a { justify-content: center; width: 100%; }
+}
+
+@media (forced-colors: active) {
+  body:has(.incident-classification) .return-link a { border: 2px solid LinkText; background: Canvas; color: LinkText; }
+  body:has(.incident-classification) a:focus-visible { outline-color: Highlight; }
+}
+
+@media print {
+  body:has(.incident-classification) {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+    box-shadow: none;
+  }
+  body:has(.incident-classification) .incident-art { float: right; width: 32%; margin: 0 0 16px 24px; }
+  body:has(.incident-classification) .return-link a { background: white; color: black; }
+}

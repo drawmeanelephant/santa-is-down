@@ -1,27 +1,43 @@
 p(eyebrow). {{ eyebrow }}
 
-h1(incident-title). {{ title }}
+h1(incident-title incident-routing). {{ title }}
 
 p(incident-role). {{ role }}
 
+p(dispatch-bearing). {{ bearing | bold }}
+
+p(incident-art). !assets/routing.svg(A snowy dispatch stable beneath a reindeer constellation; Depot and A share one chart position, while B is three abstract distance units away.)!
+
+p(chart-caption). {{ chart_caption }}
+
 p(static-note). {{ static_note }}
 
-h2(incident-heading). {{ log_heading }}
+h2(incident-heading route-heading). {{ behavior_heading }}
+
+p(expected). *Expected:* {{ expected }}
+
+{% for stop in expected_stops %}
+# *{{ stop.name }}* — {{ stop.note }}
+{% endfor %}
+
+p(observed). *Observed:* {{ observed }}
+
+{% for stop in observed_stops %}
+# *{{ stop.name }}* — {{ stop.note }}
+{% endfor %}
+
+p(distance-note). {{ distance_note }}
+
+h2(incident-heading log-heading). {{ log_heading }}
 
 bq(log-clue). @{{ log_context }}@
 @{{ log_clue }}@
 
-h2(incident-heading). {{ behavior_heading }}
-
-p(expected). *Expected:* {{ expected }}
-
-p(observed). *Observed:* {{ observed }}
-
-h2(incident-heading). {{ issue_heading }}
+h2(incident-heading issue-heading). {{ issue_heading }}
 
 p(issue). @{{ issue_code }}@ {{ issue }}
 
-h2(incident-heading). {{ source_heading }}
+h2(incident-heading source-heading). {{ source_heading }}
 
 p(source-note). @{{ source_module }}@ · @{{ source_test }}@ · @{{ source_case }}@ · @logs/production.log@
 

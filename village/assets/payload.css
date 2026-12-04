@@ -1,0 +1,309 @@
+body:has(.incident-payload) {
+  --ticket-ink: #223f4b;
+  --ticket-muted: #4a6067;
+  --ticket-copper: #87472d;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 38px;
+  width: min(1056px, calc(100% - 64px));
+  margin: 42px auto;
+  padding: 34px 46px 30px;
+  border-top: 9px solid var(--ticket-ink);
+  border-bottom: 9px double var(--ticket-ink);
+  background: #fffcf2;
+  color: var(--ticket-ink);
+  box-shadow: 0 12px 50px #243e4a12;
+  font-size: .96rem;
+  line-height: 1.75;
+}
+
+body:has(.incident-payload)::before,
+body:has(.incident-payload)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 14px;
+  background: radial-gradient(circle, #f7f3e9 4px, transparent 4.5px) center top / 14px 26px repeat-y;
+  pointer-events: none;
+}
+
+body:has(.incident-payload)::before { left: -7px; }
+body:has(.incident-payload)::after { right: -7px; }
+body:has(.incident-payload) > * { grid-column: 1 / -1; min-width: 0; }
+
+body:has(.incident-payload) .eyebrow {
+  grid-column: 1;
+  margin: 0 0 26px;
+  color: var(--ticket-copper);
+  letter-spacing: .14em;
+}
+
+body:has(.incident-payload) .ticket-number {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: var(--ticket-muted);
+  font: .67rem/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .06em;
+  text-align: right;
+}
+
+body:has(.incident-payload) .incident-title {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 2px 0 18px;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+body:has(.incident-payload) .incident-role {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0 0 14px;
+  color: var(--ticket-muted);
+  font-size: 1rem;
+}
+
+body:has(.incident-payload) .incident-art {
+  grid-column: 2;
+  grid-row: 2 / 5;
+  align-self: center;
+  margin: 0 0 22px;
+  padding: 9px;
+  border: 1px solid #b1c7cb;
+  background: #e3eef0;
+  transform: rotate(1.5deg);
+}
+
+body:has(.incident-payload) .incident-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body:has(.incident-payload) .ticket-caption {
+  grid-column: 1;
+  grid-row: 4;
+  margin: 0 0 26px;
+  color: var(--ticket-copper);
+  font: italic 1.05rem/1.6 Georgia, serif;
+}
+
+body:has(.incident-payload) > .static-note {
+  margin: 0;
+  padding: 15px 0;
+  border-top: 1px dashed #829aa0;
+  border-bottom: 1px dashed #829aa0;
+  color: var(--ticket-muted);
+  font-size: .78rem;
+}
+
+body:has(.incident-payload) .incident-heading {
+  margin: 30px 0 12px;
+  color: var(--ticket-ink);
+  font-size: 1.65rem;
+}
+
+body:has(.incident-payload) .ticket-heading { margin-top: 30px; }
+body:has(.incident-payload) .ticket-intro { max-width: 68ch; color: var(--ticket-muted); }
+
+body:has(.incident-payload) .weight-items {
+  grid-column: 1;
+  grid-row: 8 / 10;
+  align-self: start;
+  width: 100%;
+  margin: 3px 0 20px;
+  border-collapse: collapse;
+  font: .88rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(.incident-payload) .weight-items th,
+body:has(.incident-payload) .weight-items td {
+  padding: 15px 9px;
+  border-bottom: 1px solid #b8c5c4;
+  text-align: right;
+}
+
+body:has(.incident-payload) .weight-items th:first-child,
+body:has(.incident-payload) .weight-items td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+body:has(.incident-payload) .weight-items tr:first-child th {
+  padding-top: 8px;
+  padding-bottom: 11px;
+  border-bottom: 2px solid var(--ticket-ink);
+  font-size: .85rem;
+  white-space: normal;
+}
+
+body:has(.incident-payload) .weight-items tr:last-child th,
+body:has(.incident-payload) .weight-items tr:last-child td {
+  padding-top: 19px;
+  border-bottom: 3px double var(--ticket-ink);
+  color: var(--ticket-ink);
+  font-weight: 700;
+}
+
+body:has(.incident-payload) .expected,
+body:has(.incident-payload) .observed {
+  grid-column: 2;
+  margin: 0 0 16px;
+  padding-left: 20px;
+  border-left: 2px solid #b1c7cb;
+  font-size: .88rem;
+}
+
+body:has(.incident-payload) .expected { grid-row: 8; }
+body:has(.incident-payload) .observed { grid-row: 9; }
+
+body:has(.incident-payload) .expected strong,
+body:has(.incident-payload) .observed strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ticket-copper);
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-payload) .weight-equation {
+  margin: 8px 0 0;
+  padding: 20px 14px;
+  border-top: 1px solid var(--ticket-ink);
+  background: #e3eef0;
+  font: 1.6rem/1.5 Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+body:has(.incident-payload) .missing-weight {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ticket-ink);
+  background: #e3eef0;
+  color: var(--ticket-muted);
+  font-size: .8rem;
+  text-align: center;
+}
+
+body:has(.incident-payload) .issue { max-width: 84ch; }
+body:has(.incident-payload) .method-label {
+  margin: 10px 0 8px;
+  color: var(--ticket-copper);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-payload) ol {
+  margin: 0 0 0 1.5em;
+  padding: 0;
+  color: var(--ticket-muted);
+  font-size: .88rem;
+}
+
+body:has(.incident-payload) ol li { padding: 4px 0 4px 7px; }
+body:has(.incident-payload) ol li::marker { color: var(--ticket-copper); font-weight: 700; }
+
+body:has(.incident-payload) .log-heading {
+  padding-top: 26px;
+  border-top: 1px dashed #829aa0;
+}
+
+body:has(.incident-payload) .log-distinction { color: var(--ticket-muted); font-size: .88rem; }
+body:has(.incident-payload) .log-clue {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #b1c7cb;
+  border-left: 4px solid var(--ticket-copper);
+  border-radius: 0;
+  background: #edf2ef;
+  color: var(--ticket-ink);
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+body:has(.incident-payload) code {
+  background: #e6e9df;
+  color: var(--ticket-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body:has(.incident-payload) .log-clue code { padding: 0; background: transparent; font-size: 1em; }
+body:has(.incident-payload) .log-accounting {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--ticket-copper);
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+body:has(.incident-payload) .source-note { color: var(--ticket-muted); line-height: 2; }
+body:has(.incident-payload) .return-link { margin: 14px 0 0; border-top: 1px dashed #829aa0; }
+body:has(.incident-payload) a { color: var(--ticket-ink); }
+body:has(.incident-payload) .return-link a {
+  min-height: 48px;
+  padding: 9px 18px;
+  border: 1px solid var(--ticket-ink);
+  border-radius: 0;
+  background: #e3eef0;
+}
+
+body:has(.incident-payload) a:hover { background: #d3e2e5; color: #17323c; }
+body:has(.incident-payload) a:focus-visible {
+  outline: 3px solid var(--ticket-copper);
+  outline-offset: 5px;
+  background: #fff0c7;
+}
+
+@media (max-width: 760px) {
+  body:has(.incident-payload) {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 28px);
+    margin: 18px auto;
+    padding: 24px 23px;
+  }
+  body:has(.incident-payload) > :is(.eyebrow, .ticket-number, .incident-title, .incident-role, .incident-art, .ticket-caption, .weight-items, .expected, .observed) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  body:has(.incident-payload) .eyebrow { margin-bottom: 5px; font-size: .6rem; }
+  body:has(.incident-payload) .ticket-number { margin-bottom: 24px; text-align: left; font-size: .6rem; }
+  body:has(.incident-payload) .incident-title { max-width: 8ch; margin-bottom: 18px; font-size: 3.5rem; }
+  body:has(.incident-payload) .incident-role { font-size: .94rem; }
+  body:has(.incident-payload) .incident-art { margin: 10px 0 18px; transform: none; }
+  body:has(.incident-payload) .ticket-caption { margin-bottom: 22px; font-size: .98rem; }
+  body:has(.incident-payload) .incident-heading { font-size: 1.5rem; }
+  body:has(.incident-payload) .weight-items { font-size: .75rem; }
+  body:has(.incident-payload) .weight-items th,
+  body:has(.incident-payload) .weight-items td { padding: 13px 5px; }
+  body:has(.incident-payload) .weight-items tr:first-child th {
+    font-size: .85rem;
+    white-space: normal;
+  }
+  body:has(.incident-payload) .weight-items td:not(:first-child) { white-space: nowrap; }
+  body:has(.incident-payload) .expected,
+  body:has(.incident-payload) .observed { padding-left: 14px; }
+  body:has(.incident-payload) .weight-equation { font-size: 1.3rem; padding: 18px 10px; }
+  body:has(.incident-payload) .log-clue { padding: 15px 13px; font-size: .76rem; }
+}
+
+@media (forced-colors: active) {
+  body:has(.incident-payload) { border: 2px solid CanvasText; }
+  body:has(.incident-payload) a:focus-visible { outline-color: Highlight; }
+}
+
+@media print {
+  body:has(.incident-payload) { display: block; width: auto; margin: 0; padding: 12px; box-shadow: none; }
+  body:has(.incident-payload) .incident-art { float: right; width: 38%; margin: 0 0 20px 20px; }
+  body:has(.incident-payload)::before,
+  body:has(.incident-payload)::after { display: none; }
+}

@@ -23,6 +23,11 @@ BUILDINGS = {
     "payload": "Sleigh Weighbridge",
     "routing": "Reindeer Dispatch",
 }
+HOME_SHA256 = {
+    "index.html": "afb27e86e7a212fbc8b2b5c6776527ce88a500fe1f30ba1510316e6e29e3dc49",
+    "assets/style.css": "83e60d0e2ce5d80146d5a13ba3bd72da09b035a81d158261c06d5d8f50fe6ae2",
+    "assets/village.svg": "f46a5c3a896839527b472ad183347ec49deea206323d436c37e93d0fade386cb",
+}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 
@@ -89,14 +94,25 @@ def check_site(site):
     site = site.resolve()
     expected = {f"{route}.html" for route in ("index", *BUILDINGS)}
     expected.update({"assets/style.css", "assets/village.svg"})
+    expected.update(f"assets/{route}.{suffix}" for route in BUILDINGS for suffix in ("css", "svg"))
     paths = list(site.rglob("*"))
     require(not any(p.is_symlink() for p in paths), "output contains a symbolic link")
     files = {p.relative_to(site).as_posix() for p in paths if p.is_file()}
     require(files == expected, f"output file set differs: {sorted(files ^ expected)}")
+    for name, digest in HOME_SHA256.items():
+        require(hashlib.sha256((site / name).read_bytes()).hexdigest() == digest, f"home baseline changed: {name}")
     pages = {name: Page(site / name) for name in sorted(files) if name.endswith(".html")}
-    svg_path = site / "assets/village.svg"
-    svg = ET.fromstring(svg_path.read_text(encoding="utf-8"))
-    svg_ids = {node.attrib["id"] for node in svg.iter() if "id" in node.attrib}
+    svgs = {}
+    svg_ids = {}
+    for name in sorted(files):
+        if name.endswith(".svg"):
+            path = site / name
+            svg = ET.fromstring(path.read_text(encoding="utf-8"))
+            require(svg.tag.rsplit("}", 1)[-1] == "svg", f"{name}: expected an SVG root")
+            ids = [node.attrib["id"] for node in svg.iter() if "id" in node.attrib]
+            require(len(ids) == len(set(ids)), f"{name}: duplicate SVG IDs")
+            svgs[path] = svg
+            svg_ids[path] = set(ids)
 
     def check_ref(value, source):
         require(bool(value), f"{source.name}: empty resource reference")
@@ -108,11 +124,13 @@ def check_site(site):
         )
         target = (source.parent / unquote(url.path)).resolve() if url.path else source
         require(target.is_relative_to(site) and target.is_file(), f"{source.name}: missing local target: {value}")
+        if source.suffix == ".svg":
+            require(target == source, f"{source.name}: SVG references must be self-contained: {value}")
         if url.fragment:
             if target.suffix == ".html":
                 ids = {e.attrs["id"] for e in pages[target.relative_to(site).as_posix()].elements if "id" in e.attrs}
-            elif target == svg_path:
-                ids = svg_ids
+            elif target in svg_ids:
+                ids = svg_ids[target]
             else:
                 raise ValueError(f"{source.name}: unsupported fragment target: {value}")
             require(unquote(url.fragment) in ids, f"{source.name}: missing fragment: {value}")
@@ -131,10 +149,10 @@ def check_site(site):
             any(e.attrs.get("name") == "viewport" and "width=device-width" in e.attrs.get("content", "") for e in page.select("meta")),
             f"{name}: missing viewport metadata",
         )
-        require(
-            any(e.attrs.get("rel") == "stylesheet" and e.attrs.get("href") == "assets/style.css" for e in page.select("link")),
-            f"{name}: missing local stylesheet",
-        )
+        route = page.path.stem
+        expected_css = ["assets/style.css"] + ([] if route == "index" else [f"assets/{route}.css"])
+        stylesheets = [e.attrs.get("href") for e in page.select("link") if "stylesheet" in e.attrs.get("rel", "").split()]
+        require(stylesheets == expected_css, f"{name}: expected ordered stylesheets {expected_css}")
         require(page.select(cls="static-note"), f"{name}: missing static-baseline notice")
         for item in page.elements:
             require(item.tag not in {"script", "iframe", "object", "embed", "base"}, f"{name}: active or embedded content")
@@ -157,6 +175,15 @@ def check_site(site):
             links = [e for e in home.select("a") if container in e.ancestors and e.attrs.get("href") == f"{route}.html"]
             require(len(links) == 1 and links[0].label == label, f"home: missing named {container} link for {route}")
         page = pages[f"{route}.html"]
+        require(
+            {"incident-title", f"incident-{route}"} <= page.select("h1")[0].classes,
+            f"{route}: missing route-specific h1 marker",
+        )
+        require(
+            [e.attrs.get("src") for e in page.select("img")] == [f"assets/{route}.svg"]
+            and "incident-art" in page.select("img")[0].ancestors,
+            f"{route}: expected its own illustration in incident-art",
+        )
         for cls in ("incident-title", "incident-role", "log-clue", "expected", "observed", "issue", "source-note"):
             require(any(e.label for e in page.select(cls=cls)), f"{route}: missing {cls}")
         require(any("underlying issue" in e.label.lower() for e in page.select("h2")), f"{route}: underlying issue is not labeled")
@@ -165,19 +192,22 @@ def check_site(site):
             f"{route}: missing ordinary return link",
         )
 
-    check_css((site / "assets/style.css").read_text(encoding="utf-8"), site / "assets/style.css")
-    for node in svg.iter():
-        tag = node.tag.rsplit("}", 1)[-1]
-        require(tag not in {"script", "foreignObject", "iframe"}, f"SVG: active element {tag}")
-        for key, value in node.attrib.items():
-            key = key.rsplit("}", 1)[-1]
-            require(not key.startswith("on"), f"SVG: executable attribute {key}")
-            if key == "href":
-                check_ref(value, svg_path)
-            if "url(" in value.lower():
-                check_css(value, svg_path)
-        if tag == "style" and node.text:
-            check_css(node.text, svg_path)
+    for name in sorted(files):
+        if name.endswith(".css"):
+            check_css((site / name).read_text(encoding="utf-8"), site / name)
+    for svg_path, svg in svgs.items():
+        for node in svg.iter():
+            tag = node.tag.rsplit("}", 1)[-1]
+            require(tag not in {"script", "foreignObject", "iframe"}, f"{svg_path.name}: active element {tag}")
+            for key, value in node.attrib.items():
+                key = key.rsplit("}", 1)[-1]
+                require(not key.startswith("on") and key != "base", f"{svg_path.name}: executable or base attribute {key}")
+                if key == "href":
+                    check_ref(value, svg_path)
+                if "url(" in value.lower():
+                    check_css(value, svg_path)
+            if tag == "style" and node.text:
+                check_css(node.text, svg_path)
     print(f"verified: {len(pages)} pages, {len(files)} local files, named map/text/return links, no external resources")
 
 
@@ -229,14 +259,16 @@ def exercise_build(dogbed, site):
             encoding="utf-8",
         )
         wrapper.chmod(0o755)
-        for name in ("style.css", "village.svg"):
-            with (fixture / "assets" / name).open("a", encoding="utf-8") as output:
-                output.write("\n/* changed asset for preservation check */\n" if name.endswith(".css") else "\n<!-- changed asset for preservation check -->\n")
+        assets = [path for path in sorted((fixture / "assets").iterdir()) if path.suffix in {".css", ".svg"}]
+        require(len(assets) == 10, "expected ten source CSS/SVG assets in preservation fixture")
+        for path in assets:
+            with path.open("a", encoding="utf-8") as output:
+                output.write("\n/* changed asset for preservation check */\n" if path.suffix == ".css" else "\n<!-- changed asset for preservation check -->\n")
         result = build(wrapper)
         require(result.returncode == 23, f"injected renderer failure returned {result.returncode}:\n{result.stdout}{result.stderr}")
         require(snapshot(fixture / "site") == previous, "failed late render changed the previous HTML or assets")
         require(not list(fixture.glob(".site-stage.*")), "failed build left staging or backup directories")
-        print("passed: last-route partial-output failure preserves all prior HTML and assets")
+        print("passed: last-route partial-output failure preserves all prior HTML and assets after all 10 source assets change")
 
         (fixture / "data" / f"{routes[-1]}.json").write_text("{", encoding="utf-8")
         result = build(dogbed)

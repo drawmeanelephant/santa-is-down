@@ -4,24 +4,50 @@
 <meta charset="utf-8">
 <title>Toy Warehouse | Santa Is Down</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/inventory.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <p class="eyebrow">Gingerbread Operations Village</p>
-<h1 class="incident-title">Toy Warehouse</h1>
+<h1 class="incident-title incident-inventory">Toy Warehouse</h1>
 <p class="incident-role">Village role: Reserve toy stock for a packing run. The warehouse counts trains, not gingerbread crumbs.</p>
+<p class="stock-imprint">Reservation stockbook / TRAIN / exact-stock boundary</p>
+<p class="incident-art"><img src="assets/inventory.svg" alt="Open gingerbread toy warehouse with two toy trains on a shelf, an empty shipping crate, and a closed stockbook in the snow" title="Open gingerbread toy warehouse with two toy trains on a shelf, an empty shipping crate, and a closed stockbook in the snow" /></p>
 <p class="static-note">Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.</p>
-<h2 class="incident-heading">Fictional production-log clue</h2>
+<h2 class="stock-heading">A reservation, entered twice</h2>
+<p class="ledger-caption">Controlled test fixture: opening stock of 2 trains, with a request for all 2. Compare the contract with the unfixed baseline.</p>
+<table class="reservation-ledger">
+<tr>
+<th>Entry </th>
+<th>Request </th>
+<th>Returned </th>
+<th>Shelf after </th>
+</tr>
+<tr>
+<td> Expected contract </td>
+<td> 2 </td>
+<td> <code>True</code> </td>
+<td> 0 </td>
+</tr>
+<tr>
+<td> Observed baseline </td>
+<td> 2 </td>
+<td> <code>False</code> </td>
+<td> 2 </td>
+</tr>
+</table>
+<p class="expected"><strong>Expected:</strong> Reserving all remaining units succeeds and leaves zero stock. The test starts with 2 trains, reserves 2, and expects success with none left.</p>
+<p class="observed"><strong>Observed:</strong> The baseline returns False for that full-stock reservation and leaves both trains available. The fictional log describes the same boundary with 12 requested and 12 available.</p>
+<h2 class="incident-heading warehouse-log-heading">Fictional production-log clue</h2>
 <blockquote class="log-clue">
 <p><code>2025-12-24T22:12:38Z INFO  warehouse sku=TRAIN available=12 requested=12</code><br />
 <code>2025-12-24T22:12:38Z WARN  warehouse sku=TRAIN observation=&quot;Full remaining shelf could not be reserved; physical count confirmed twice.&quot;</code></p>
 </blockquote>
-<h2 class="incident-heading">Expected vs observed</h2>
-<p class="expected"><strong>Expected:</strong> Reserving all remaining units succeeds and leaves zero stock. The test starts with 2 trains, reserves 2, and expects success with none left.</p>
-<p class="observed"><strong>Observed:</strong> The baseline returns False for that full-stock reservation and leaves both trains available. The fictional log describes the same boundary with 12 requested and 12 available.</p>
-<h2 class="incident-heading">Underlying issue</h2>
+<p class="fixture-note">Separate log fixture: 12 available and 12 requested. The stockbook table records the 2-of-2 test fixture, not that fictional log count.</p>
+<h2 class="incident-heading warehouse-issue-heading">Underlying issue</h2>
 <p class="issue"><code>quantity &gt;= available</code> The &gt;= operator means greater than or equal to. It rejects an exact match as well as a shortage. Only quantity &gt; available should reject the request; equality is a valid reservation.</p>
-<h2 class="incident-heading">Source trail</h2>
+<p class="stock-rule">An empty shelf can mean a successful reservation.</p>
+<h2 class="incident-heading warehouse-source-heading">Source trail</h2>
 <p class="source-note"><code>north_pole/inventory.py</code> · <code>tests/test_inventory.py</code> · <code>InventoryTests.test_reserve_all_available_units</code> · <code>logs/production.log</code></p>
 <p class="return-link"><a href="index.html#village">Return to the village</a></p>
 </body>

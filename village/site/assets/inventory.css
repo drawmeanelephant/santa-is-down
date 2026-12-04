@@ -1,0 +1,312 @@
+body:has(.incident-inventory) {
+  --paper: #f7f0dd;
+  --ink: #483528;
+  --muted: #6d5948;
+  --pine: #75412b;
+  --cranberry: #873a28;
+  --rule: #d3bfa0;
+  grid-template-columns: minmax(28px, 1fr) minmax(0, 570px) minmax(0, 390px) minmax(28px, 1fr);
+  column-gap: 42px;
+  align-content: start;
+  padding: 58px 0 32px;
+  background: linear-gradient(90deg, #ab6a3710, transparent 9%, transparent 91%, #ab6a3710), #f7f0dd;
+  color: var(--ink);
+}
+
+body:has(.incident-inventory) > * { grid-column: 2 / 4; }
+
+body:has(.incident-inventory) > .eyebrow {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 17px;
+  color: #85412c;
+  font-size: .65rem;
+  letter-spacing: .17em;
+}
+
+body:has(.incident-inventory) > .incident-inventory {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0 0 18px;
+  color: #603b28;
+  font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+body:has(.incident-inventory) > .incident-role {
+  grid-column: 2;
+  grid-row: 3;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+body:has(.incident-inventory) > .stock-imprint {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: start;
+  justify-self: start;
+  margin: 0 0 30px;
+  padding: 9px 0;
+  border-top: 1px solid #b08a5b;
+  border-bottom: 1px solid #b08a5b;
+  color: #75412b;
+  font: .67rem/1.8 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+body:has(.incident-inventory) > .incident-art {
+  grid-column: 3;
+  grid-row: 1 / 5;
+  align-self: center;
+  margin: 0 0 20px;
+}
+
+body:has(.incident-inventory) .incident-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body:has(.incident-inventory) > .static-note {
+  grid-row: 5;
+  margin: 0 0 38px;
+  padding: 15px 0;
+  border-top: 3px double #b9996e;
+  border-bottom: 1px solid var(--rule);
+  color: #6d5948;
+  font-size: .76rem;
+}
+
+body:has(.incident-inventory) > .stock-heading {
+  grid-row: 6;
+  margin: 0 0 8px;
+  color: #603b28;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+body:has(.incident-inventory) > .ledger-caption {
+  grid-row: 7;
+  max-width: 76ch;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+body:has(.incident-inventory) > .reservation-ledger {
+  grid-row: 8;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-top: 2px solid #8e5a36;
+  border-bottom: 2px solid #8e5a36;
+  table-layout: fixed;
+  background: #fffaf0a6;
+}
+
+body:has(.incident-inventory) .reservation-ledger th {
+  padding: 13px 20px;
+  border-bottom: 1px solid #bfa47e;
+  color: #75412b;
+  font: 600 .8125rem/1.6 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .09em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body:has(.incident-inventory) .reservation-ledger th:first-child { width: 35%; }
+
+body:has(.incident-inventory) .reservation-ledger td {
+  padding: 20px;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid #dbc8a7;
+  color: #603b28;
+  font: 1.7rem/1.25 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  vertical-align: middle;
+}
+
+body:has(.incident-inventory) .reservation-ledger td:first-child {
+  font: 600 .9rem/1.55 ui-sans-serif, system-ui, sans-serif;
+}
+
+body:has(.incident-inventory) .reservation-ledger td:last-child { border-right: 0; }
+body:has(.incident-inventory) .reservation-ledger tr:last-child { background: #a64c2820; }
+body:has(.incident-inventory) .reservation-ledger code { padding: 0; background: none; font-size: .72em; }
+
+body:has(.incident-inventory) > .expected,
+body:has(.incident-inventory) > .observed {
+  grid-row: 9;
+  margin: 0 0 10px;
+  padding: 18px 0 22px;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.8;
+}
+
+body:has(.incident-inventory) > .expected { grid-column: 2; }
+body:has(.incident-inventory) > .observed { grid-column: 3; }
+body:has(.incident-inventory) > .expected strong,
+body:has(.incident-inventory) > .observed strong { color: #603b28; }
+
+body:has(.incident-inventory) > .warehouse-log-heading,
+body:has(.incident-inventory) > .warehouse-issue-heading {
+  grid-row: 10;
+  margin: 26px 0 16px;
+  padding-top: 20px;
+  border-top: 1px solid #b9996e;
+  color: #603b28;
+  font-size: 1.55rem;
+  line-height: 1.3;
+}
+
+body:has(.incident-inventory) > .warehouse-log-heading { grid-column: 2; }
+body:has(.incident-inventory) > .warehouse-issue-heading { grid-column: 3; }
+
+body:has(.incident-inventory) > .log-clue {
+  grid-column: 2;
+  grid-row: 11;
+  align-self: start;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid #d3bda0;
+  border-left: 3px solid #a36136;
+  border-radius: 0;
+  background: #fffaf0a6;
+  color: #5c4330;
+  font: .74rem/1.85 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+body:has(.incident-inventory) code {
+  background: #e8dcc5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body:has(.incident-inventory) .log-clue code { padding: 0; background: none; font: inherit; }
+
+body:has(.incident-inventory) > .fixture-note {
+  grid-column: 2;
+  grid-row: 12;
+  align-self: start;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.8;
+}
+
+body:has(.incident-inventory) > .issue {
+  grid-column: 3;
+  grid-row: 11;
+  align-self: start;
+  margin: 0;
+  color: #5c4330;
+  font-size: .95rem;
+  line-height: 1.85;
+}
+
+body:has(.incident-inventory) > .stock-rule {
+  grid-column: 3;
+  grid-row: 12;
+  align-self: start;
+  margin: 13px 0 0;
+  color: #85412c;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+body:has(.incident-inventory) > .warehouse-source-heading {
+  grid-row: 13;
+  margin: 36px 0 10px;
+  padding-top: 22px;
+  border-top: 3px double #b9996e;
+  color: #603b28;
+  font-size: 1.35rem;
+}
+
+body:has(.incident-inventory) > .source-note {
+  grid-row: 14;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 2;
+}
+
+body:has(.incident-inventory) > .return-link {
+  grid-row: 15;
+  margin-top: 25px;
+  padding-top: 0;
+  border: 0;
+}
+
+body:has(.incident-inventory) .return-link a {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid #935838;
+  border-radius: 2px;
+  color: #fff7e5;
+  background: #85412c;
+  font-size: .85rem;
+}
+
+body:has(.incident-inventory) .return-link a:hover { background: #62321f; }
+
+body:has(.incident-inventory) a:focus-visible {
+  outline: 3px solid #85412c;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #fff8df;
+}
+
+@media (max-width: 820px) {
+  body:has(.incident-inventory) {
+    grid-template-columns: minmax(20px, 1fr) minmax(0, 600px) minmax(20px, 1fr);
+    column-gap: 0;
+    padding-top: 34px;
+  }
+  body:has(.incident-inventory) > [class] { grid-column: 2; grid-row: auto; }
+  body:has(.incident-inventory) > .eyebrow { font-size: .6rem; }
+  body:has(.incident-inventory) > .incident-inventory { font-size: clamp(2.8rem, 10vw, 4.1rem); }
+  body:has(.incident-inventory) > .incident-role { margin-bottom: 16px; }
+  body:has(.incident-inventory) > .stock-imprint { margin-bottom: 14px; font-size: .58rem; }
+  body:has(.incident-inventory) > .incident-art { justify-self: center; width: min(100%, 430px); margin: 0 0 24px; }
+  body:has(.incident-inventory) > .static-note { margin-bottom: 28px; }
+  body:has(.incident-inventory) > .ledger-caption { font-size: .82rem; }
+  body:has(.incident-inventory) .reservation-ledger th {
+    padding: 10px 5px;
+    font-size: .8125rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body:has(.incident-inventory) .reservation-ledger th:first-child { width: 34%; }
+  body:has(.incident-inventory) .reservation-ledger td { padding: 17px 7px; font-size: 1.35rem; }
+  body:has(.incident-inventory) .reservation-ledger td:not(:first-child) { white-space: nowrap; }
+  body:has(.incident-inventory) .reservation-ledger td:first-child { font-size: .75rem; }
+  body:has(.incident-inventory) > .expected { margin: 0; padding: 17px 0 0; }
+  body:has(.incident-inventory) > .observed { padding: 12px 0 0; }
+  body:has(.incident-inventory) > .warehouse-log-heading { margin-top: 30px; }
+  body:has(.incident-inventory) > .warehouse-issue-heading { margin-top: 28px; }
+  body:has(.incident-inventory) > .log-clue { padding: 15px; font-size: .71rem; }
+  body:has(.incident-inventory) > .stock-rule { margin-top: 16px; }
+}
+
+@media (forced-colors: active) {
+  body:has(.incident-inventory) .return-link a { border: 2px solid LinkText; color: LinkText; }
+  body:has(.incident-inventory) a:focus-visible { outline-color: Highlight; }
+}
+
+@media print {
+  body:has(.incident-inventory) { display: block; padding: 0; background: white; }
+  body:has(.incident-inventory) > .incident-art { float: right; width: 35%; margin-left: 20px; }
+  body:has(.incident-inventory) > .static-note { clear: both; }
+  body:has(.incident-inventory) .reservation-ledger { break-inside: avoid; }
+}

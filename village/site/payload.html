@@ -4,23 +4,64 @@
 <meta charset="utf-8">
 <title>Sleigh Weighbridge | Santa Is Down</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/payload.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <p class="eyebrow">Gingerbread Operations Village</p>
-<h1 class="incident-title">Sleigh Weighbridge</h1>
+<p class="ticket-number">WEIGHING HOUSE / FIELD NOTE 03</p>
+<h1 class="incident-title incident-payload">Sleigh Weighbridge</h1>
 <p class="incident-role">Village role: Count cargo kilograms, including every gift box, before checking sleigh capacity. The sleigh stays on the snow for now.</p>
+<p class="incident-art"><img src="assets/payload.svg" alt="A gift-laden sleigh rests on a snowbound platform scale beside a gingerbread weighing house." title="A gift-laden sleigh rests on a snowbound platform scale beside a gingerbread weighing house." /></p>
+<p class="ticket-caption">Contents + wrapping. Nothing leaves the scale behind.</p>
 <p class="static-note">Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.</p>
-<h2 class="incident-heading">Fictional production-log clue</h2>
+<h2 class="incident-heading ticket-heading">The three-parcel test ticket</h2>
+<p class="ticket-intro">Itemized from the test case, not the production-log manifest. All weights below are in kilograms (kg).</p>
+<table class="weight-items">
+<tr>
+<th>Cargo component </th>
+<th>kg each </th>
+<th>Count </th>
+<th>kg total </th>
+</tr>
+<tr>
+<td> Toy contents </td>
+<td> 2 </td>
+<td> 3 </td>
+<td> 6 </td>
+</tr>
+<tr>
+<td> Packaging </td>
+<td> 0.5 </td>
+<td> 3 </td>
+<td> 1.5 </td>
+</tr>
+<tr>
+<th>Full parcels </th>
+<td> 2.5 </td>
+<td> 3 </td>
+<td> 7.5 </td>
+</tr>
+</table>
+<p class="expected"><strong>Expected:</strong> Three parcels, each with a 2 kg toy and 0.5 kg of packaging, weigh 7.5 kg. Packaging counts for every parcel.</p>
+<p class="observed"><strong>Observed:</strong> The baseline test returns 6 kg, counting only the toys. Separately, the fictional log reports a 75 kg scale reading against a 60 kg manifest, a 15 kg gap. Those log figures are not the test’s 7.5 kg and 6 kg.</p>
+<p class="weight-equation">3 × (2 kg + 0.5 kg) = 7.5 kg</p>
+<p class="missing-weight">Missing from the test total: 3 × 0.5 kg = 1.5 kg of packaging.</p>
+<h2 class="incident-heading">Underlying issue</h2>
+<p class="issue"><code>parcel.toy_kg * parcel.quantity</code> The * operator multiplies toy weight by quantity, but packaging_kg never enters the sum. The contract needs toy and packaging weights added before multiplying by quantity. fits_sleigh uses this understated total.</p>
+<p class="method-label">Read the accounting in this order</p>
+<ol>
+<li>Add toy kilograms and packaging kilograms for one parcel.</li>
+<li>Multiply that complete parcel weight by its quantity.</li>
+<li>Sum all parcel groups before comparing with sleigh capacity.</li>
+</ol>
+<h2 class="incident-heading log-heading">Fictional production-log clue</h2>
+<p class="log-distinction">Separate evidence, separate load. The fictional manifest EVE-25 is not the three-parcel test above.</p>
 <blockquote class="log-clue">
 <p><code>2025-12-24T22:19:11Z INFO  weighing manifest=EVE-25 scale_kg=75 manifest_kg=60</code><br />
 <code>2025-12-24T22:19:11Z WARN  weighing manifest=EVE-25 observation=&quot;Fifteen kilograms of identical gift boxes were on the scale with their contents.&quot;</code></p>
 </blockquote>
-<h2 class="incident-heading">Expected vs observed</h2>
-<p class="expected"><strong>Expected:</strong> Three parcels, each with a 2 kg toy and 0.5 kg of packaging, weigh 7.5 kg. Packaging counts for every parcel.</p>
-<p class="observed"><strong>Observed:</strong> The baseline test returns 6 kg, counting only the toys. Separately, the fictional log reports a 75 kg scale reading against a 60 kg manifest, a 15 kg gap. Those log figures are not the test’s 7.5 kg and 6 kg.</p>
-<h2 class="incident-heading">Underlying issue</h2>
-<p class="issue"><code>parcel.toy_kg * parcel.quantity</code> The * operator multiplies toy weight by quantity, but packaging_kg never enters the sum. The contract needs toy and packaging weights added before multiplying by quantity. fits_sleigh uses this understated total.</p>
+<p class="log-accounting">Log only: 75 kg on the scale − 60 kg on the manifest = 15 kg difference.</p>
 <h2 class="incident-heading">Source trail</h2>
 <p class="source-note"><code>north_pole/payload.py</code> · <code>tests/test_payload.py</code> · <code>PayloadTests.test_packaging_counts_for_each_parcel</code> · <code>logs/production.log</code></p>
 <p class="return-link"><a href="index.html#village">Return to the village</a></p>

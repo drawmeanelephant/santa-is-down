@@ -16,5 +16,18 @@
   "source_module": "north_pole/routing.py",
   "source_test": "tests/test_routing.py",
   "source_case": "RoutingTests.test_colocated_stop_is_visited_first",
-  "return_label": "Return to the village"
+  "return_label": "Return to the village",
+  "bearing": "Zero distance. Still a destination.",
+  "chart_caption": "Illustrated bearings · Static fixture · Not to scale",
+  "expected_stops": [
+    {"name": "Depot", "note": "Start at the loading dock."},
+    {"name": "A", "note": "Same dock; the first leg is 0 units."},
+    {"name": "B", "note": "Then travel 3 distance units."}
+  ],
+  "observed_stops": [
+    {"name": "Depot", "note": "Start at the loading dock."},
+    {"name": "B", "note": "Leave for the 3-unit stop first."},
+    {"name": "A", "note": "Travel 3 units back to the shared dock."}
+  ],
+  "distance_note": "Read the stops in order. The start is included; there is no return leg after the final stop. Distances are abstract units, not kilometres or miles. Nearest-neighbor routing chooses the next stop, not a globally optimal tour."
 }

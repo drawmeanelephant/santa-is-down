@@ -16,5 +16,22 @@
   "source_module": "north_pole/classification.py",
   "source_test": "tests/test_classification.py",
   "source_case": "ClassificationTests.test_threshold_is_nice",
-  "return_label": "Return to the village"
+  "return_label": "Return to the village",
+  "art_alt": "A snow-roofed gingerbread cottage above an open policy ledger, with score 70 written on the parchment and a cranberry ribbon marking the page",
+  "folio": "Cottage policy ledger · The cutoff entry",
+  "ruling": "belongs on the nice list.",
+  "boundary_heading": "Three entries around the cutoff",
+  "score_label": "Score",
+  "policy_label": "Policy list",
+  "baseline_label": "Baseline list",
+  "lower_score": "69",
+  "lower_policy": "naughty",
+  "lower_baseline": "naughty",
+  "cutoff_score": "70",
+  "cutoff_policy": "nice",
+  "cutoff_baseline": "naughty",
+  "upper_score": "71",
+  "upper_policy": "nice",
+  "upper_baseline": "nice",
+  "annotation": "Margin note: Only the middle entry differs. The published rule includes 70; the baseline comparison does not. This excerpt is static, not a new policy."
 }

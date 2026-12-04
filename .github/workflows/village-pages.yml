@@ -1,0 +1,48 @@
+name: Village Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'village/**'
+      - '.github/workflows/village-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: village-pages
+  cancel-in-progress: false
+
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the complete static village
+        run: python3 village/verify.py village/site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: village/site
+
+  deploy:
+    needs: artifact
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the village
+        id: deployment
+        uses: actions/deploy-pages@v4

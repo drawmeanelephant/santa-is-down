@@ -1,0 +1,28 @@
+p(eyebrow). {{ eyebrow }}
+
+h1(incident-title). {{ title }}
+
+p(incident-role). {{ role }}
+
+p(static-note). {{ static_note }}
+
+h2(incident-heading). {{ log_heading }}
+
+bq(log-clue). @{{ log_context }}@
+@{{ log_clue }}@
+
+h2(incident-heading). {{ behavior_heading }}
+
+p(expected). *Expected:* {{ expected }}
+
+p(observed). *Observed:* {{ observed }}
+
+h2(incident-heading). {{ issue_heading }}
+
+p(issue). @{{ issue_code }}@ {{ issue }}
+
+h2(incident-heading). {{ source_heading }}
+
+p(source-note). @{{ source_module }}@ · @{{ source_test }}@ · @{{ source_case }}@ · @logs/production.log@
+
+p(return-link). "{{ return_label }}":index.html#village

@@ -31,6 +31,21 @@ route = plan_route("Depot", ["Oslo"], {("Depot", "Oslo"): 1200})
 print(stock.available("train"), fits_sleigh(cargo, 10), route, classify(80))
 ```
 
+## Gingerbread operations village
+
+The [village sources and build guide](village/README.md) turn the four fictional
+incidents into a snowy, linked gingerbread village. Its generated static pages
+are published by a separate GitHub Pages workflow. The Python baseline and its
+four intentional failures remain unchanged.
+
+Preview the village from this repository root:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory village/site
+```
+
+Open <http://127.0.0.1:8765/>. The village uses only local HTML, CSS, and SVG.
+
 ## System map
 
 ```mermaid
@@ -55,6 +70,7 @@ This diagram shows the operational handoffs, not a network of running services. 
 - `tests/` — executable behavior specifications, including the four open failures.
 - `logs/production.log` — fictional excerpts from the last dispatch window.
 - `incidents/REPORT_TEMPLATE.md` — blank incident template; no incident reports have been filed.
+- `village/` — canonical static gingerbread village sources, generated site, and build guide.
 - `AGENTS.md` — navigation and engineering conventions for humans and coding agents.
 - `CONTRIBUTING.md` — the team's contribution process, as remembered by its remaining on-call elf.
 

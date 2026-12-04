@@ -1,0 +1,23 @@
+p(eyebrow). {{ eyebrow }}
+
+h1(village-title). {{ title }}
+
+p(intro). {{ intro }}
+
+p(village-scene#village). !assets/village.svg({{ image_alt }})!
+
+p(building building-classification). "{{ classification_label }}":classification.html
+
+p(building building-inventory). "{{ inventory_label }}":inventory.html
+
+p(building building-payload). "{{ payload_label }}":payload.html
+
+p(building building-routing). "{{ routing_label }}":routing.html
+
+h2(nav-title). {{ nav_title }}
+
+p(text-nav). "{{ classification_label }}":classification.html · "{{ inventory_label }}":inventory.html · "{{ payload_label }}":payload.html · "{{ routing_label }}":routing.html
+
+p(static-note). {{ static_note }}
+
+p(site-footer). {{ footer }}

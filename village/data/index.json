@@ -1,0 +1,13 @@
+{
+  "eyebrow": "A static North Pole field guide",
+  "title": "Santa Is Down",
+  "intro": "Gingerbread Operations Village. Four small systems, one grounded sleigh. Open a building for its incident notes.",
+  "image_alt": "Snowy gingerbread village with four operations buildings, icing roofs, candy-cane paths, warm windows, and a sleigh resting on the ground",
+  "classification_label": "Naughty/Nice Cottage",
+  "inventory_label": "Toy Warehouse",
+  "payload_label": "Sleigh Weighbridge",
+  "routing_label": "Reindeer Dispatch",
+  "nav_title": "Take the text path",
+  "static_note": "Static observed baseline, not live monitoring or Python execution. The fictional santa-is-down repository has four known intentional test failures. This village explains them; it does not fix them.",
+  "footer": "Made with Knap templates, JSON, and dogbed. Cocoa is optional."
+}

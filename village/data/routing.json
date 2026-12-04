@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Gingerbread Operations Village",
+  "title": "Reindeer Dispatch",
+  "role": "Village role: Choose the nearest unvisited stop for a deterministic route. The dispatch stable handles directions; the reindeer handle the bells.",
+  "static_note": "Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.",
+  "log_heading": "Fictional production-log clue",
+  "log_context": "2025-12-24T22:01:13Z INFO  dispatch manifest=EVE-25 destinations=2 status=planning",
+  "log_clue": "2025-12-24T22:01:14Z WARN  routing manifest=EVE-25 observation=\"Two addresses share a loading dock; the van departed for the next district first.\"",
+  "behavior_heading": "Expected vs observed",
+  "expected": "Zero is a valid distance. With A at the Depot and B three distance units away, nearest-neighbor routing visits Depot, A, B.",
+  "observed": "The baseline fixture returns Depot, B, A. It skips the zero-distance candidate initially, then visits A from B. The route includes the start but no return trip.",
+  "issue_heading": "Underlying issue",
+  "issue_code": "if distance",
+  "issue": "This filter tests truthiness, not whether a distance exists. Python treats numeric zero as false, so a valid colocated stop disappears before min chooses the nearest candidate. Zero must remain eligible.",
+  "source_heading": "Source trail",
+  "source_module": "north_pole/routing.py",
+  "source_test": "tests/test_routing.py",
+  "source_case": "RoutingTests.test_colocated_stop_is_visited_first",
+  "return_label": "Return to the village"
+}

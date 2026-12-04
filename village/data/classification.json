@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Gingerbread Operations Village",
+  "title": "Naughty/Nice Cottage",
+  "role": "Village role: Classify review scores before the delivery manifest reaches the toy shelves. The cottage keeps the two lists by the cocoa pot.",
+  "static_note": "Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.",
+  "log_heading": "Fictional production-log clue",
+  "log_context": "2025-12-24T22:06:02Z INFO  policy batch=REVIEW-12 score=70 published_band=\"nice at 70 and above\"",
+  "log_clue": "2025-12-24T22:06:02Z WARN  policy batch=REVIEW-12 observation=\"A review at the published cutoff was sent to the other list.\"",
+  "behavior_heading": "Expected vs observed",
+  "expected": "An integer score from 70 through 100 is nice. A score of 70 belongs on the nice list.",
+  "observed": "The baseline classifies 70 as naughty. Scores 69 and 71 behave as documented, so the failing boundary is easy to miss.",
+  "issue_heading": "Underlying issue",
+  "issue_code": "score > NICE_THRESHOLD",
+  "issue": "The > operator means strictly greater than. With NICE_THRESHOLD set to 70, the comparison excludes 70. The documented boundary needs >=, meaning greater than or equal to.",
+  "source_heading": "Source trail",
+  "source_module": "north_pole/classification.py",
+  "source_test": "tests/test_classification.py",
+  "source_case": "ClassificationTests.test_threshold_is_nice",
+  "return_label": "Return to the village"
+}

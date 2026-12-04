@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Gingerbread Operations Village",
+  "title": "Sleigh Weighbridge",
+  "role": "Village role: Count cargo kilograms, including every gift box, before checking sleigh capacity. The sleigh stays on the snow for now.",
+  "static_note": "Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.",
+  "log_heading": "Fictional production-log clue",
+  "log_context": "2025-12-24T22:19:11Z INFO  weighing manifest=EVE-25 scale_kg=75 manifest_kg=60",
+  "log_clue": "2025-12-24T22:19:11Z WARN  weighing manifest=EVE-25 observation=\"Fifteen kilograms of identical gift boxes were on the scale with their contents.\"",
+  "behavior_heading": "Expected vs observed",
+  "expected": "Three parcels, each with a 2 kg toy and 0.5 kg of packaging, weigh 7.5 kg. Packaging counts for every parcel.",
+  "observed": "The baseline test returns 6 kg, counting only the toys. Separately, the fictional log reports a 75 kg scale reading against a 60 kg manifest, a 15 kg gap. Those log figures are not the test's 7.5 kg and 6 kg.",
+  "issue_heading": "Underlying issue",
+  "issue_code": "parcel.toy_kg * parcel.quantity",
+  "issue": "The * operator multiplies toy weight by quantity, but packaging_kg never enters the sum. The contract needs toy and packaging weights added before multiplying by quantity. fits_sleigh uses this understated total.",
+  "source_heading": "Source trail",
+  "source_module": "north_pole/payload.py",
+  "source_test": "tests/test_payload.py",
+  "source_case": "PayloadTests.test_packaging_counts_for_each_parcel",
+  "return_label": "Return to the village"
+}

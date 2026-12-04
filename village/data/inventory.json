@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Gingerbread Operations Village",
+  "title": "Toy Warehouse",
+  "role": "Village role: Reserve toy stock for a packing run. The warehouse counts trains, not gingerbread crumbs.",
+  "static_note": "Static observed baseline, not live monitoring or Python execution. This fictional incident remains unfixed.",
+  "log_heading": "Fictional production-log clue",
+  "log_context": "2025-12-24T22:12:38Z INFO  warehouse sku=TRAIN available=12 requested=12",
+  "log_clue": "2025-12-24T22:12:38Z WARN  warehouse sku=TRAIN observation=\"Full remaining shelf could not be reserved; physical count confirmed twice.\"",
+  "behavior_heading": "Expected vs observed",
+  "expected": "Reserving all remaining units succeeds and leaves zero stock. The test starts with 2 trains, reserves 2, and expects success with none left.",
+  "observed": "The baseline returns False for that full-stock reservation and leaves both trains available. The fictional log describes the same boundary with 12 requested and 12 available.",
+  "issue_heading": "Underlying issue",
+  "issue_code": "quantity >= available",
+  "issue": "The >= operator means greater than or equal to. It rejects an exact match as well as a shortage. Only quantity > available should reject the request; equality is a valid reservation.",
+  "source_heading": "Source trail",
+  "source_module": "north_pole/inventory.py",
+  "source_test": "tests/test_inventory.py",
+  "source_case": "InventoryTests.test_reserve_all_available_units",
+  "return_label": "Return to the village"
+}

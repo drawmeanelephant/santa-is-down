@@ -34,8 +34,9 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 stage="$(mktemp -d .site-stage.XXXXXX)"
-mkdir "$stage/assets"
+mkdir "$stage/assets" "$stage/game"
 cp assets/*.css assets/*.svg "$stage/assets/"
+cp game/index.html "$stage/game/index.html"
 
 tab="$(printf '\t')"
 count=0

@@ -18,6 +18,12 @@ h2(nav-title). {{ nav_title }}
 
 p(text-nav). "{{ classification_label }}":classification.html · "{{ inventory_label }}":inventory.html · "{{ payload_label }}":payload.html · "{{ routing_label }}":routing.html
 
+h2(nav-title). {{ game_title }}
+
+p(text-nav). "{{ game_label }}":game/index.html
+
+p(intro). {{ game_note }}
+
 p(static-note). {{ static_note }}
 
 p(site-footer). {{ footer }}

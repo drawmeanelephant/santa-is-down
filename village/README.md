@@ -43,11 +43,31 @@ repository. The original dogbed example remains an unchanged snapshot.
 
 `routes.txt` maps each route to `src/<route>.knap` and `data/<route>.json`.
 Dogbed renders Knap through Textile into HTML. Local styles and artwork live in
-`assets/`. The complete generated `site/` contains exactly 15 files: five HTML
-pages, the unchanged base CSS and village SVG, and one CSS/SVG pair for each
-incident. Each incident loads its own stylesheet after the shared base CSS.
-Rebuild and include generated files whenever their sources change. Do not edit
-the generated output by hand.
+`assets/`. The complete generated `site/` contains exactly 16 files: the five
+HTML pages, the unchanged base CSS and village SVG, one CSS/SVG pair for each
+incident, and the standalone `game/index.html`. Each incident loads its own
+stylesheet after the shared base CSS. Rebuild and include generated files
+whenever their sources change. Do not edit the generated output by hand.
+
+## Play the bundled game
+
+`game/index.html` is a self-contained Web-Decker build of **Gingerwick: The
+Midnight Bake**, a short local point-and-click game made with Amazon Ergo 1.0.
+It includes the Decker runtime, artwork, and all game scripts, so it needs no
+server, account, or network. The village homepage links to it as
+`game/index.html`, and it publishes at `/game/` on GitHub Pages.
+
+The verifier treats the game as a separately pinned artifact: its SHA-256 must
+match `GAME_SHA256`, it must contain the embedded Decker deck and title, and it
+must not reference external runtime resources. The village's own pages remain
+script-free. Rebuild and verify after replacing the game file:
+
+```sh
+cp /path/to/gingerwick.html village/game/index.html
+# update GAME_SHA256 in village/verify.py, then:
+DOGBED=/absolute/path/to/dogbed sh village/build.sh
+python3 village/verify.py --exercise-build --dogbed /absolute/path/to/dogbed
+```
 
 The cottage is a policy ledger, the warehouse a stockbook, the weighbridge a scale
 ticket, and dispatch a star chart. Each has a separate Knap composition and local

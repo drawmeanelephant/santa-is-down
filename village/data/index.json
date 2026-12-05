@@ -8,6 +8,9 @@
   "payload_label": "Sleigh Weighbridge",
   "routing_label": "Reindeer Dispatch",
   "nav_title": "Take the text path",
+  "game_title": "Play the gingerbread game",
+  "game_label": "Gingerwick: The Midnight Bake",
+  "game_note": "Gingerwick is a tiny point-and-click village game made with Decker and Amazon Ergo 1.0.",
   "static_note": "Static observed baseline, not live monitoring or Python execution. The fictional santa-is-down repository has four known intentional test failures. This village explains them; it does not fix them.",
   "footer": "Made with Knap templates, JSON, and dogbed. Cocoa is optional."
 }

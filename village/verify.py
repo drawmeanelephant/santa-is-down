@@ -24,10 +24,11 @@ BUILDINGS = {
     "routing": "Reindeer Dispatch",
 }
 HOME_SHA256 = {
-    "index.html": "afb27e86e7a212fbc8b2b5c6776527ce88a500fe1f30ba1510316e6e29e3dc49",
+    "index.html": "b8556769ed12eee4fbc013a79d73df7872decd9a515ff5f178de1bc9d9e9f6d8",
     "assets/style.css": "83e60d0e2ce5d80146d5a13ba3bd72da09b035a81d158261c06d5d8f50fe6ae2",
     "assets/village.svg": "f46a5c3a896839527b472ad183347ec49deea206323d436c37e93d0fade386cb",
 }
+GAME_SHA256 = "dfef384018f4011d88559df0b2aad4fbd9dcedc617de70c6f8f3d192513cb161"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 
@@ -93,7 +94,7 @@ class Page(HTMLParser):
 def check_site(site):
     site = site.resolve()
     expected = {f"{route}.html" for route in ("index", *BUILDINGS)}
-    expected.update({"assets/style.css", "assets/village.svg"})
+    expected.update({"assets/style.css", "assets/village.svg", "game/index.html"})
     expected.update(f"assets/{route}.{suffix}" for route in BUILDINGS for suffix in ("css", "svg"))
     paths = list(site.rglob("*"))
     require(not any(p.is_symlink() for p in paths), "output contains a symbolic link")
@@ -101,7 +102,13 @@ def check_site(site):
     require(files == expected, f"output file set differs: {sorted(files ^ expected)}")
     for name, digest in HOME_SHA256.items():
         require(hashlib.sha256((site / name).read_bytes()).hexdigest() == digest, f"home baseline changed: {name}")
-    pages = {name: Page(site / name) for name in sorted(files) if name.endswith(".html")}
+    game = site / "game/index.html"
+    require(hashlib.sha256(game.read_bytes()).hexdigest() == GAME_SHA256, "game bundle changed")
+    game_text = game.read_text(encoding="utf-8")
+    require("<script language=\"decker\">" in game_text, "game: missing embedded Decker deck")
+    require("Gingerwick - The Midnight Bake" in game_text, "game: missing title")
+    require(not re.search(r"\b(?:src|href)=[\"']https?://", game_text), "game: external runtime resource")
+    pages = {name: Page(site / name) for name in sorted(files) if name.endswith(".html") and name != "game/index.html"}
     svgs = {}
     svg_ids = {}
     for name in sorted(files):
@@ -169,6 +176,9 @@ def check_site(site):
     home = pages["index.html"]
     require(any(e.attrs.get("id") == "village" for e in home.select(cls="village-scene")), "home: missing village scene anchor")
     require(any(e.attrs.get("src") == "assets/village.svg" for e in home.select("img")), "home: missing local village illustration")
+    game_links = [e for e in home.select("a") if e.attrs.get("href") == "game/index.html"]
+    require(len(game_links) == 1 and game_links[0].label, "home: expected one visible game link")
+    require(any("Gingerwick" in e.label for e in home.select(cls="intro")), "home: missing game note")
     require(not home.select(cls="incident-heading"), "home: incident details belong on their own pages")
     for route, label in BUILDINGS.items():
         for container in ("building", "text-nav"):
@@ -225,7 +235,7 @@ def exercise_build(dogbed, site):
         scratch = Path(directory)
         fixture = scratch / "example"
         fixture.mkdir()
-        for name in ("src", "data", "assets"):
+        for name in ("src", "data", "assets", "game"):
             shutil.copytree(ROOT / name, fixture / name)
         for name in ("routes.txt", "build.sh", "verify.py"):
             shutil.copy2(ROOT / name, fixture / name)
@@ -261,6 +271,8 @@ def exercise_build(dogbed, site):
         wrapper.chmod(0o755)
         assets = [path for path in sorted((fixture / "assets").iterdir()) if path.suffix in {".css", ".svg"}]
         require(len(assets) == 10, "expected ten source CSS/SVG assets in preservation fixture")
+        game_fixture = fixture / "game" / "index.html"
+        require(game_fixture.is_file(), "preservation fixture is missing the game bundle")
         for path in assets:
             with path.open("a", encoding="utf-8") as output:
                 output.write("\n/* changed asset for preservation check */\n" if path.suffix == ".css" else "\n<!-- changed asset for preservation check -->\n")
@@ -268,7 +280,7 @@ def exercise_build(dogbed, site):
         require(result.returncode == 23, f"injected renderer failure returned {result.returncode}:\n{result.stdout}{result.stderr}")
         require(snapshot(fixture / "site") == previous, "failed late render changed the previous HTML or assets")
         require(not list(fixture.glob(".site-stage.*")), "failed build left staging or backup directories")
-        print("passed: last-route partial-output failure preserves all prior HTML and assets after all 10 source assets change")
+        print("passed: last-route partial-output failure preserves all prior HTML, game, and assets after all 10 source assets change")
 
         (fixture / "data" / f"{routes[-1]}.json").write_text("{", encoding="utf-8")
         result = build(dogbed)

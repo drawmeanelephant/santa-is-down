@@ -14,7 +14,7 @@ def plan_route(start, destinations, distances):
     while remaining:
         current = route[-1]
         candidates = [(distances[current, stop], stop) for stop in remaining]
-        _, next_stop = min((distance, stop) for distance, stop in candidates if distance)
+        _, next_stop = min(candidates)
         route.append(next_stop)
         remaining.remove(next_stop)
     return route

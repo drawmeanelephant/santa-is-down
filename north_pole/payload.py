@@ -18,7 +18,7 @@ class Parcel:
 
 def payload_weight(parcels):
     """Return total cargo weight, including packaging for every parcel."""
-    return sum(parcel.toy_kg * parcel.quantity for parcel in parcels)
+    return sum((parcel.toy_kg + parcel.packaging_kg) * parcel.quantity for parcel in parcels)
 
 
 def fits_sleigh(parcels, capacity_kg):
